@@ -1,34 +1,49 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nima Hakimi
 
-## Getting Started
+Developer and AI engineer with a designer's eye. I build accessible, expressive interfaces for the web.
 
-First, run the development server:
+[![The hackimi.dev home page](.github/hero.png)](https://hackimi.dev)
+
+Live at [hackimi.dev](https://hackimi.dev). This is the source of my portfolio.
+
+## Worth a look
+
+- **Arrival animation.** An NH monogram draws on, then becomes a mask that opens onto the hero. GSAP timeline in `src/components/intro/Preloader.tsx`, skipped for reduced motion (`src/lib/intro.ts`).
+- **Motion components.** Scroll reveal, magnetic button, underline link and Lenis smooth scroll in `src/components/motion/`.
+- **Contact form.** Server action in `src/app/contact/actions.ts`: Zod validation (`src/lib/validation.ts`), reCAPTCHA check (`src/lib/captcha.ts`), Nodemailer (`src/lib/email.ts`).
+- **Tests.** Vitest in `tests/` (unit, components, integration, server code) and Playwright in `e2e/`. CI in `.github/workflows/ci.yml` runs lint, format check, type-check, both test suites.
+
+## Accessibility
+
+- **axe in CI.** `e2e/accessibility.spec.ts` scans `/`, `/about`, `/work` and `/contact` against WCAG 2 A and AA. Serious and critical violations fail the run.
+- **Contrast checks.** `e2e/accent-contrast.spec.ts` asserts dark text on the lime accent; `e2e/about-readability.spec.ts` checks that the Education headings on /about reach 4.5:1 contrast.
+- **Reduced motion.** The arrival overlay is hidden by CSS before first paint, and a global rule turns off CSS animations and transitions (`src/app/globals.css`). Lenis is never started (`src/components/motion/SmoothScroll.tsx`), `Reveal` renders static, and `MagneticButton` renders a plain element.
+- **Keyboard and focus.** Visible focus rings on nav, buttons, work rows and form fields. Form errors use `aria-invalid` and `aria-describedby` (`src/app/contact/ContactClient.tsx`), and toasts use `aria-live` (`src/components/Toast.tsx`).
+
+## Stack
+
+Next.js 16 (App Router, server actions), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Motion, Zod, Nodemailer, Vitest, Playwright.
+
+## Run it
+
+Node 24 (see `.nvmrc`; `package.json` requires 22.12 or newer).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm install
+npm run dev          # http://localhost:3000
+npm test             # Vitest
+npx playwright install chromium   # once, before the first e2e run
+npm run test:e2e     # Playwright, starts the dev server itself
+npm run lint
+npm run check        # Prettier check; npm run format writes
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Contact form environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set them in `.env.local`. Without the two required ones the site still runs, but sending fails.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- `NODEMAILER_EMAIL` and `NODEMAILER_PASSWORD` (required)
+- `NODEMAILER_HOST`, `NODEMAILER_PORT`, `NODEMAILER_SECURE`, `NODEMAILER_NAME` (optional, with defaults)
+- `RECAPTCHA_SECRET_KEY` and `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Outside production the captcha check passes when no secret key is set. In production a missing key or token rejects the submission.
