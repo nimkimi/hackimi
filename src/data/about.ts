@@ -39,7 +39,7 @@ type AboutData = {
 
 const about: AboutData = {
   name: 'Nima Hakimi',
-  location: 'Oslo, Norway',
+  location: 'Trondheim, Norway',
   photo: '/bigSmile.JPEG',
   summary:
     'I am a developer with experience from NAV IT and TV 2 Skole, focused on accessibility and user experience. I work mostly in TypeScript and React, with Kotlin and Python where a project calls for them, and I design what I build as well as engineering it.',
