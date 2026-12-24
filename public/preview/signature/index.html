@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nima Hakimi, developer and AI engineer</title>
+<meta name="description" content="Nima Hakimi is a developer and AI engineer with a designer’s eye and a specialism in accessibility. At NAV, based in Trondheim, open to new roles.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9fe0bb">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plate-display.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 56.25rem) and (min-height: 33rem)">
+<link rel="preload" href="fonts/plate-small.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plate-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>article .plate{display:none}</style></noscript>
+<script>document.documentElement.classList.add('at-top')</script>
+<script src="plate.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Nima <span>Hakimi</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="/about">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="intro" id="top" data-plate="0">
+    <div class="plate" role="img" aria-label="Portrait of Nima Hakimi drawn in engraved lines: a wide, toothy grin, sunglasses, long hair and a cap worn backwards.">
+      <canvas></canvas>
+      <noscript><img src="portrait.svg" alt=""></noscript>
+    </div>
+    <div class="col">
+      <h1>Nima <span>Hakimi</span></h1>
+      <p class="lead">Developer and AI engineer with a designer’s eye, specialised in accessibility. At NAV, Norway’s Labour and Welfare Administration, in Trondheim.</p>
+      <div class="actions"><p class="open">Open to new roles</p><a class="button solid" href="/contact">Get in touch</a><a class="button" href="/about">CV</a></div>
+      <ul class="index" aria-label="Projects">
+        <li><a href="/work/nav-event-registration" data-show="1"><b>NAV events</b><span>Led as an intern, now NAV’s main platform</span></a></li>
+        <li><a href="/work/sonari" data-show="2"><b>Sonari</b><span>Coding by ear, made for blind developers</span></a></li>
+        <li><a href="/work/concert-radar" data-show="3"><b>Concert Radar</b><span>Emails you when your artists play nearby</span></a></li>
+        <li><a href="/work/dovetail" data-show="4"><b>dovetail</b><span>Warns when an AI assistant cuts corners</span></a></li>
+        <li><a href="/work/syncward" data-show="5"><b>syncward</b><span>Syncs a coding setup, not its passwords</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 class="col" id="work-h">Five things I designed and built</h2>
+
+    <article data-plate="1">
+      <div class="plate" aria-hidden="true"><canvas></canvas></div>
+      <div class="col">
+        <h3><a href="/work/nav-event-registration">NAV event registration</a></h3>
+        <p class="lead">The tool NAV, Norway’s Labour and Welfare Administration, uses to register and run its internal events.</p>
+        <p>I led planning, design and development as a summer intern. It replaced spreadsheets and email, became NAV’s primary platform for internal events and turned the internship into a full-time job.</p>
+        <p class="facts">Lead designer and developer, 2023. Next.js, TypeScript, Kotlin, Ktor and PostgreSQL.</p>
+        <p class="links"><a href="/work/nav-event-registration">Read the NAV case study</a></p>
+      </div>
+    </article>
+
+    <article data-plate="2">
+      <div class="plate" aria-hidden="true"><canvas></canvas></div>
+      <div class="col">
+        <h3><a href="/work/sonari">Sonari</a></h3>
+        <p class="lead">A Mac app that reads sessions with Claude Code, an AI coding assistant, aloud and in order. It is built so that blind and low-vision developers can work with the screen off.</p>
+        <p>A distinct sound plays the moment a session needs a decision. There is one queue and one voice, so speech never overlaps, and it never answers a question for you.</p>
+        <p class="facts">Solo project, 2026. One Swift binary with no third-party packages.</p>
+        <p class="links"><a href="/work/sonari">Read the Sonari case study</a><a href="https://github.com/nimkimi/sonari">Sonari on GitHub</a></p>
+      </div>
+    </article>
+
+    <article data-plate="3">
+      <div class="plate" aria-hidden="true"><canvas></canvas></div>
+      <div class="col">
+        <h3><a href="/work/concert-radar">Concert Radar</a></h3>
+        <p class="lead">Connects to your Spotify, watches four ticketing platforms and emails you when an artist you listen to announces a show near you.</p>
+        <p>The four sources disagree with each other, so the same concert is merged into one card, and nobody is ever emailed about it twice.</p>
+        <img class="screen" src="concert-radar.webp" width="1080" height="560" loading="lazy" decoding="async" alt="Concert Radar’s landing page. White type on a dark concert photo reads: Never miss a show from an artist you actually listen to.">
+        <p class="facts">Solo project, 2026. Next.js, TypeScript, Prisma and 123 tests.</p>
+        <p class="links"><a href="/work/concert-radar">Read the Concert Radar case study</a><a href="https://github.com/nimkimi/concert-radar">Concert Radar on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="brief" data-plate="4">
+      <div class="plate" aria-hidden="true"><canvas></canvas></div>
+      <div class="col">
+        <h3><a href="/work/dovetail">dovetail</a></h3>
+        <p class="lead">Warns an AI coding assistant when it is about to cut a corner, in the seconds before the code lands. It advises and never blocks.</p>
+        <p>I logged every reminder in its first month, 8,953 of them. One in ten said “reuse what you have” about a file that already existed, so that reminder now appears only for new files.</p>
+        <p class="facts">Solo project, 2026. Two Claude Code hooks in plain Python, 115 tests.</p>
+        <p class="links"><a href="/work/dovetail">Read the dovetail case study</a><a href="https://github.com/nimkimi/dovetail">dovetail on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="brief" data-plate="5">
+      <div class="plate" aria-hidden="true"><canvas></canvas></div>
+      <div class="col">
+        <h3><a href="/work/syncward">syncward</a></h3>
+        <p class="lead">Moves a developer’s whole AI coding setup between computers without leaking passwords or keys.</p>
+        <p>The setup travels through a git repository you own. A scanner reads every byte on its way out and stops the upload if anything looks like a credential, and every change can be rolled back.</p>
+        <p class="facts">Solo project, 2026. TypeScript on Bun, about 1,500 tests. Built, not yet released.</p>
+        <p class="links"><a href="/work/syncward">Read the syncward case study</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="experience" id="experience" data-plate="0" aria-labelledby="exp-h">
+    <div class="col">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="jobs">
+        <li>
+          <h3>Frontend developer, NAV IT</h3>
+          <p class="when">July 2024 to now</p>
+          <p>In the platform team behind the microfrontends and notifications on nav.no. I maintain and develop Payments and Documents for logged-in users, in Astro, TypeScript, Kotlin and Kafka.</p>
+        </li>
+        <li>
+          <h3>Accessibility consultant, TV 2 Skole</h3>
+          <p class="when">March 2023 to June 2024, part-time</p>
+          <p>Found and fixed problems against WCAG and EN 301 549, the European accessibility standard, and ran user and accessibility testing for clients including DNB and Designit.</p>
+        </li>
+        <li>
+          <h3>Summer intern, NAV IT</h3>
+          <p class="when">June to August 2023</p>
+          <p>Led the design and development of NAV’s event registration platform.</p>
+        </li>
+        <li>
+          <h3>Computer science, NTNU</h3>
+          <p class="when">2019 to 2024</p>
+          <p>Five-year master’s programme specialising in software systems, with an exchange year at RWTH Aachen.</p>
+        </li>
+      </ol>
+      <p class="links"><a href="/about">See the full CV</a></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-plate="6" aria-labelledby="contact-h">
+    <div class="col">
+      <h2 id="contact-h">Hiring? Let’s talk.</h2>
+      <p class="lead">I’m open to new roles where engineering and design taste both count.</p>
+      <p class="mail"><a href="mailto:nima@hackimi.dev">nima@hackimi.dev</a></p>
+      <div class="actions"><a class="button solid" href="/contact">Contact form</a><a class="button" href="/about">CV</a></div>
+      <p class="links"><a href="https://linkedin.com/in/nima-hakimi-387716175">LinkedIn</a><a href="https://github.com/nimkimi">GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="col"><p>The portrait and the five objects are one set of lines, redrawn in your browser without any libraries.</p></footer>
+</body>
+</html>
