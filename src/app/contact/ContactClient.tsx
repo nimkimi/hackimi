@@ -127,17 +127,13 @@ export default function ContactClient({ siteKey }: Props) {
             className="font-display font-bold leading-[1.04] tracking-tight"
             style={{ fontSize: 'clamp(2.25rem, 6vw, 4rem)' }}
           >
-            <span className="block overflow-hidden">
-              <Reveal>Let’s build</Reveal>
-            </span>
-            <span className="block overflow-hidden">
-              <Reveal delay={0.06}>
-                something <span className="text-accent">good.</span>
-              </Reveal>
-            </span>
+            <Reveal>Let’s build</Reveal>
+            <Reveal>
+              something <span className="text-accent">good.</span>
+            </Reveal>
           </h1>
 
-          <Reveal delay={0.12} className="mt-[clamp(1.5rem,5vh,2.5rem)]">
+          <Reveal className="mt-[clamp(1.5rem,5vh,2.5rem)]">
             <p className="measure text-[clamp(1rem,2vw,1.1875rem)] leading-relaxed text-muted">
               Open to new roles and collaborations. Have a question about my work, or a team I’d be a fit for? Drop a
               line. I read everything and reply.
@@ -146,7 +142,7 @@ export default function ContactClient({ siteKey }: Props) {
         </header>
 
         {/* Right — form */}
-        <Reveal delay={0.1}>
+        <Reveal>
           <form
             action={formAction}
             ref={formRef}

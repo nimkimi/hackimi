@@ -1,9 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Reduced motion keeps the ~2s monogram intro and masked reveals instant, so
-// nav links / headings are interactable immediately and the suite stays stable.
-// emulateMedia (not test.use) actually propagates to window.matchMedia, which
-// is what Preloader/Reveal read for the skip path.
+// Reduced motion turns off the arrival and scroll reveals, so nav links and
+// headings are still from the start and the suite stays stable.
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
@@ -19,8 +17,7 @@ function isServerActionPost(request: { method(): string; headers(): Record<strin
 
 async function gotoHome(page: Page) {
   await page.goto('/');
-  // Logo slot is the arrival-animation landing target and is present once the
-  // nav has mounted — a good readiness signal across motion settings.
+  // The nav logo is a readiness signal that holds across motion settings.
   await expect(page.locator('#nav-logo-slot')).toBeVisible();
 }
 

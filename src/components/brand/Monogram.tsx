@@ -3,10 +3,7 @@ type Props = { className?: string; title?: string };
 /**
  * NH monogram — a balanced, geometric mark built entirely from strokes.
  *
- * Stroke-only (`fill="none"`, `currentColor`) so it can either sit static as the
- * logo or "draw on" via `stroke-dashoffset` during the arrival animation.
- * Color is inherited from `currentColor`, letting callers swap between the
- * off-white resting state and the acid-lime arrival pop.
+ * Stroke-only and drawn in `currentColor`, so the caller sets the colour.
  *
  * Geometry: 120×120 viewBox, strokeWidth 8. All four verticals share the same
  * top/bottom (y 20→100) so the N and H align on a common baseline and cap line.
