@@ -30,6 +30,8 @@ jobs:
           curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:4310 > /dev/null
           node scripts/measure.mjs http://localhost:4310 out/build.json 5
           node scripts/measure.mjs https://hackimi.dev out/live.json 3
+          node scripts/measure-readable.mjs http://localhost:4310 out/build-readable.json 5
+          node scripts/measure-readable.mjs https://hackimi.dev out/live-readable.json 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
