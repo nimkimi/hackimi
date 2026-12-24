@@ -1,0 +1,37 @@
+name: Measure
+
+# Speed numbers for docs/performance, taken on a GitHub runner so a busy laptop
+# cannot skew them. Runs only on perf/ branches.
+on:
+  push:
+    branches: ['perf/**']
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/lh" lighthouse@13.9.1
+      - name: Measure this branch, then the live site
+        run: |
+          export LIGHTHOUSE="$RUNNER_TEMP/lh/node_modules/lighthouse/cli/index.js"
+          mkdir -p out
+          npm run start -- -p 4310 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://localhost:4310 > /dev/null
+          node scripts/measure.mjs http://localhost:4310 out/build.json 5
+          node scripts/measure.mjs https://hackimi.dev out/live.json 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measurements
+          path: out
