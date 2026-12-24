@@ -49,11 +49,11 @@
       const y = new Float32Array(rows * s), t = new Float32Array(rows * s);
       const rest = Math.max(1 / dpr, pitch * 0.085);
       const close = frame === CLOSE_UP, face = frame === 0 || close, big = wide.matches;
-      const ph = h * (close ? 1.5 : face ? (big ? 1 : 1.3) : big ? 0.84 : 0.94);
+      const ph = h * (close ? 1.25 : face ? (big ? 1 : 1.08) : big ? 0.84 : 0.94);
       const pw = ph * (face ? 1 : 0.892);
       let left = (w - pw) / 2, top = (h - ph) / 2;
-      if (face) top = close ? h * -0.4 : big ? 0 : h * -0.3;
-      if (big) left = close ? w * 0.56 - pw * 0.55 : face ? w - pw * 0.88 : Math.min(w - pw * 1.04, w * 0.56 - pw / 2);
+      if (face) top = close ? h * -0.2 : big ? 0 : h * -0.05;
+      if (big) left = close ? w * 0.58 - pw * 0.5 : face ? w - pw * 0.96 : Math.min(w - pw * 1.04, w * 0.56 - pw / 2);
       const bend = (face ? 5 : 3.3) * pitch;
       for (let i = 0; i < rows; i++) {
         const y0 = i * pitch + rest / 2;
