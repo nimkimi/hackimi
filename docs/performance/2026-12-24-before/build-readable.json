@@ -1,0 +1,76 @@
+{
+  "base": "http://localhost:4310",
+  "runs": 5,
+  "results": [
+    {
+      "page": "/",
+      "device": "phone",
+      "headline": 4920,
+      "firstScreen": 4688,
+      "frames": 167
+    },
+    {
+      "page": "/",
+      "device": "desktop",
+      "headline": 2577,
+      "firstScreen": 2427,
+      "frames": 362
+    },
+    {
+      "page": "/work",
+      "device": "phone",
+      "headline": 3344,
+      "firstScreen": 3511,
+      "frames": 60
+    },
+    {
+      "page": "/work",
+      "device": "desktop",
+      "headline": 550,
+      "firstScreen": 1066,
+      "frames": 87
+    },
+    {
+      "page": "/work/concert-radar",
+      "device": "phone",
+      "headline": 3056,
+      "firstScreen": 3056,
+      "frames": 52
+    },
+    {
+      "page": "/work/concert-radar",
+      "device": "desktop",
+      "headline": 608,
+      "firstScreen": 1092,
+      "frames": 48
+    },
+    {
+      "page": "/about",
+      "device": "phone",
+      "headline": 3692,
+      "firstScreen": 3526,
+      "frames": 106
+    },
+    {
+      "page": "/about",
+      "device": "desktop",
+      "headline": 1129,
+      "firstScreen": 1029,
+      "frames": 65
+    },
+    {
+      "page": "/contact",
+      "device": "phone",
+      "headline": 3717,
+      "firstScreen": 3417,
+      "frames": 68
+    },
+    {
+      "page": "/contact",
+      "device": "desktop",
+      "headline": 1126,
+      "firstScreen": 1060,
+      "frames": 63
+    }
+  ]
+}

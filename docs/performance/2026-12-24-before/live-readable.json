@@ -1,0 +1,76 @@
+{
+  "base": "https://hackimi.dev",
+  "runs": 5,
+  "results": [
+    {
+      "page": "/",
+      "device": "phone",
+      "headline": 4972,
+      "firstScreen": 4756,
+      "frames": 168
+    },
+    {
+      "page": "/",
+      "device": "desktop",
+      "headline": 2659,
+      "firstScreen": 2493,
+      "frames": 360
+    },
+    {
+      "page": "/work",
+      "device": "phone",
+      "headline": 3404,
+      "firstScreen": 3571,
+      "frames": 62
+    },
+    {
+      "page": "/work",
+      "device": "desktop",
+      "headline": 642,
+      "firstScreen": 1142,
+      "frames": 87
+    },
+    {
+      "page": "/work/concert-radar",
+      "device": "phone",
+      "headline": 3070,
+      "firstScreen": 3070,
+      "frames": 54
+    },
+    {
+      "page": "/work/concert-radar",
+      "device": "desktop",
+      "headline": 669,
+      "firstScreen": 1152,
+      "frames": 50
+    },
+    {
+      "page": "/about",
+      "device": "phone",
+      "headline": 3750,
+      "firstScreen": 3585,
+      "frames": 107
+    },
+    {
+      "page": "/about",
+      "device": "desktop",
+      "headline": 1208,
+      "firstScreen": 1108,
+      "frames": 67
+    },
+    {
+      "page": "/contact",
+      "device": "phone",
+      "headline": 3799,
+      "firstScreen": 3482,
+      "frames": 70
+    },
+    {
+      "page": "/contact",
+      "device": "desktop",
+      "headline": 1252,
+      "firstScreen": 1339,
+      "frames": 57
+    }
+  ]
+}
