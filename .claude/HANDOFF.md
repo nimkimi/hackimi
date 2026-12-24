@@ -6,15 +6,15 @@ Waiting for Nima to pick a design. Nothing is published and nothing has been rem
 
 1. Get the pick, and a yes or no to Astro (recommended).
 2. Build only that design, with few agents and one reviewer. Simple work goes to Sonnet 5.6.
-3. Measure it with `measure.yml` against the numbers in `docs/performance`.
-4. Post the exact clean-up list, then remove the other designs.
+3. Run /simplify on the changed code before each review. It has not been run on `perf/light` or the design branches yet.
+4. Measure it with `measure.yml` against the numbers in `docs/performance`.
+5. Post the exact clean-up list, then remove the other designs.
 
 ## Branches
 
 - `design/posters` (recommended), `design/parts`, `design/launch`, `design/signature`: one home page each, in `public/preview/`.
 - `design/signature-photo`: Signature with the GitHub profile picture. Use this portrait if Signature wins.
-- `perf/light`, draft PR 23: the improved version of today's site, measured. Home headline readable on a phone after
-  0.8 s (4.9 s before), on desktop after 0.25 s (2.6 s before).
+- `perf/light`, draft PR 23: the improved version of today's site, measured. Home headline readable on a phone after 0.8 s (4.9 s before), on desktop after 0.25 s (2.6 s before).
 - `fix/location-and-cv`, draft PR 22: city, CV link and the Sonari text. Stays whichever design wins.
 - `perf/baseline`: the measuring job and the numbers from before.
 - `design/directions` is local only. Its files are old copies of the three first designs.
