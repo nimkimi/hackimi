@@ -38,6 +38,11 @@ Two runners, configured in `vitest.config.ts` via `test.projects`:
 
 All test tooling is `devDependencies` only — zero production-bundle/runtime impact.
 
+## Writing code
+
+- **Write for agents.** Most of this code is read and changed by agents, so a file should make sense without opening the rest: small files with one job, plain names, one way of doing each thing, comments that say why, no hidden links between files.
+- **Replace, don't stack.** When a better approach turns up along the way, throw the first one away and write it again. Never add the new one on top of the old.
+
 ## Environment Variables
 
 Required at runtime for contact form functionality:

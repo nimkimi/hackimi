@@ -10,6 +10,12 @@ Waiting for Nima to pick a design. Nothing is published and nothing has been rem
 4. Measure it with `measure.yml` against the numbers in `docs/performance`.
 5. Post the exact clean-up list, then remove the other designs.
 
+## Rules for the build
+
+- Write code for agents: small files with one job, plain names, one way of doing each thing, comments that say why, no hidden links.
+- When a better approach turns up, throw the first one away and write it again instead of adding on top.
+- Both are in `.claude/CLAUDE.md` on this branch (`perf/baseline`) only. Bring them into the branch the chosen design is built on.
+
 ## Branches
 
 - `design/posters` (recommended), `design/parts`, `design/launch`, `design/signature`: one home page each, in `public/preview/`.
