@@ -55,7 +55,7 @@ svg text { fill: var(--ink); font-family: Sofia, SofiaFallback, sans-serif; lett
 
 /* One scene per project: the object on the floor, the claim right in front of it. */
 .scene { padding-bottom: clamp(3.5rem, 11svh, 8rem); view-timeline: --scene; overflow: clip }
-.stage { position: relative; height: var(--stage); overflow: clip; background: radial-gradient(52vw 58% at 45% 42%, var(--light), transparent), linear-gradient(var(--wall) 82%, var(--floor) 82%) }
+.stage { position: relative; height: var(--stage); overflow: clip; background: radial-gradient(52vw 58% at 45% 42%, var(--light), transparent), linear-gradient(var(--floor), var(--wall) 30% 60%, var(--floor)) }
 .set { position: absolute; inset: 0 var(--gut) 12%; display: flex; align-items: end }
 figcaption { position: absolute; right: var(--gut); bottom: 1.1rem; width: calc((100% - 2 * var(--gut) - clamp(2rem, 6vw, 8rem)) * 5 / 12); font-size: .9em; line-height: 1.35; text-wrap: balance }
 .scene .row { padding-top: clamp(1.25rem, 3.5svh, 2.5rem) }
@@ -105,7 +105,7 @@ svg .on-dark { fill: #fff }
 /* Narrower than this the caption no longer fits beside the object, so it moves under it. */
 @media (max-width: 1150px) {
   .stage { height: auto; background: none }
-  .stage .set { position: relative; inset: auto; height: var(--stage); padding: 0 var(--gut); background: radial-gradient(90vw 58% at 45% 42%, var(--light), transparent), linear-gradient(var(--wall) 82%, var(--floor) 82%) }
+  .stage .set { position: relative; inset: auto; height: var(--stage); padding: 0 var(--gut); background: radial-gradient(90vw 58% at 45% 42%, var(--light), transparent), linear-gradient(var(--floor), var(--wall) 30% 60%, var(--floor)) }
   figcaption { position: static; width: auto; padding: .75rem var(--gut) 0; font-size: 1.0625rem }
   .joint text { display: none }
   .wave { right: var(--gut) }
