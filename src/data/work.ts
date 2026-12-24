@@ -29,7 +29,7 @@ const work: CaseStudy[] = [
       'A text-to-speech layer that makes Claude Code usable with the screen off. Built for blind and low-vision developers: every session is read aloud in order, and a distinct sound tells you the moment a decision needs you.',
     year: '2026',
     role: 'Solo: design and engineering',
-    tech: ['Python', 'Swift', 'Claude Code hooks', 'launchd', 'Kokoro TTS', 'pytest'],
+    tech: ['Swift', 'macOS', 'Claude Code hooks', 'AVSpeech', 'launchd'],
     links: [{ label: 'GitHub', href: 'https://github.com/nimkimi/sonari' }],
     sections: [
       {
@@ -38,7 +38,7 @@ const work: CaseStudy[] = [
       },
       {
         heading: 'My role',
-        body: 'I built it end to end: the daemon architecture, the sound vocabulary, the hotkey system, and the product decisions about what is worth saying out loud. Sound is the whole interface, so the design work here was picking earcons, verbosity levels, and wording that stays truthful about what the agent is doing.',
+        body: 'I built it end to end: the app architecture, the sound vocabulary, the hotkey system, and the product decisions about what is worth saying out loud. Sound is the whole interface, so the design work here was picking earcons, verbosity levels, and wording that stays truthful about what the agent is doing.',
       },
       {
         heading: 'Problem',
@@ -46,11 +46,11 @@ const work: CaseStudy[] = [
       },
       {
         heading: 'Approach',
-        body: 'A launchd-managed daemon owns the speech pipeline, and every Claude Code session feeds it through hooks; each session’s output is queued and spoken in the order it happened. Decisions get earcons, one sound per type, so a question registers before the words do. Answers go by option number. A small Swift helper intercepts the global hotkeys (stop, repeat, jump between sessions, jump to the open decision) at the OS level, so they work while speech is playing. The core runs on the stock macOS Python with no third-party packages, so an install cannot be broken by whatever Python arrives next; a neural voice is an optional add-on.',
+        body: 'Sonari is one Swift binary with no third-party packages. Claude Code sends its events to a small resident app, which turns them into one queue and one voice, so speech never overlaps. A question, a plan or a permission prompt plays a distinct sound the moment it needs you, and Sonari never answers for you. Global keys skip, repeat, jump between sessions and read the waiting question, and they work while speech is playing. If the first speech engine fails, Sonari steps down to the next.',
       },
       {
         heading: 'Result',
-        body: 'Sonari is public and installs from a Claude Code marketplace, and I run my own sessions through it. Most of the engineering went into the failures you would never see: the hotkey helper sounds an alarm if the speech daemon dies, and an update that fails to speak is kept unheard rather than dropped, so you catch up on it instead of missing it.',
+        body: 'Sonari is public, and I run my own sessions through it. Most of the engineering went into the failures you would never see: every session checks that the app is alive and sounds an alarm if it is not, a stuck app is restarted, and text that arrives while Sonari is muted waits in order instead of being lost.',
       },
     ],
   },

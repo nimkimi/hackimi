@@ -1,10 +1,13 @@
+import { existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
+import about from '@/data/about';
 import {
   SITE_URL,
   SITE_AUTHOR,
   SITE_ROLE,
   SITE_TITLE,
   SITE_KEYWORDS,
+  SITE_LOCATION,
   SITE_SOCIAL_LINKS,
   SITE_OG_IMAGE,
 } from '@/lib/site';
@@ -30,6 +33,10 @@ describe('site constants', () => {
     expect(SITE_PERSON_IMAGE).toBe(`${SITE_URL}/bigSmile.JPEG`);
   });
 
+  it('serves no CV file', () => {
+    expect(existsSync('public/cv.pdf')).toBe(false);
+  });
+
   it('social links are valid URLs', () => {
     Object.values(SITE_SOCIAL_LINKS).forEach((link) => {
       expect(() => new URL(link)).not.toThrow();
@@ -39,6 +46,12 @@ describe('site constants', () => {
 
   it('social links include GitHub, LinkedIn and ORCID', () => {
     expect(Object.keys(SITE_SOCIAL_LINKS).sort()).toEqual(['github', 'linkedin', 'orcid']);
+  });
+
+  it('places Nima in Trondheim everywhere the site states a home city', () => {
+    expect(SITE_LOCATION.city).toBe('Trondheim');
+    expect(about.location).toBe('Trondheim, Norway');
+    expect(SITE_KEYWORDS).not.toContain('Oslo');
   });
 
   it('SITE_KEYWORDS is non-empty', () => {

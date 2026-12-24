@@ -78,7 +78,7 @@ describe('About page (/about)', () => {
     expect(heading).toHaveTextContent('designer’s');
 
     // The intro paragraph interpolates the location from the data layer.
-    expect(screen.getByText(new RegExp(about.location))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`based in ${about.location}`))).toBeInTheDocument();
   });
 
   it('renders an <h3> heading for each experience entry', async () => {
