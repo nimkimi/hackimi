@@ -15,7 +15,7 @@ export default function WorkPage() {
       <Reveal>
         <h1 className="mono-label">Selected work</h1>
       </Reveal>
-      <Reveal delay={0.05}>
+      <Reveal>
         <p className="measure mt-4 text-[clamp(1.125rem,2.4vw,1.625rem)] font-medium leading-snug text-ink">
           Case studies in product engineering: design and build, end to end.
         </p>
@@ -23,7 +23,7 @@ export default function WorkPage() {
 
       <div className="work-list mt-[clamp(2rem,6vh,4rem)] border-t border-white/10">
         {work.map((c, index) => (
-          <Reveal key={c.slug} delay={index * 0.05}>
+          <Reveal key={c.slug}>
             <WorkRow c={c} index={index} />
           </Reveal>
         ))}

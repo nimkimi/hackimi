@@ -1,4 +1,5 @@
 import { buildHomeMetadata } from '@/lib/metadata';
+import Arrival from '@/components/intro/Arrival';
 import Reveal from '@/components/motion/Reveal';
 import MagneticButton from '@/components/motion/MagneticButton';
 import UnderlineLink from '@/components/motion/UnderlineLink';
@@ -11,48 +12,39 @@ export const metadata = buildHomeMetadata();
 export default function Home() {
   return (
     <>
-      <section id="top" className="relative flex min-h-[88svh] flex-col justify-center py-24">
+      <section id="top" className="arrival-hero">
+        <Arrival />
+
         {/* Eyebrow */}
         <div className="mb-[clamp(1.25rem,4vh,2.5rem)] flex items-center gap-3">
           <span aria-hidden className="h-px w-7 bg-accent" />
           <span className="mono-label text-accent">Developer &amp; AI Engineer</span>
         </div>
 
-        {/* Name headline — masked reveal target lives in `data-hero-line` */}
-        <h1
-          className="font-display font-bold tracking-tight leading-[1.02]"
-          style={{ fontSize: 'clamp(2.75rem, 9vw, 7rem)' }}
-        >
-          <span className="block overflow-hidden">
-            <span data-hero-line className="block will-change-transform">
-              Nima Hakimi
-              <span id="name-period" className="inline-block text-accent">
-                .
-              </span>
-            </span>
+        <h1 className="arrival-name font-display font-bold tracking-tight leading-[1.02]">
+          Nima Hakimi
+          <span className="arrival-period">
+            .
+            <span aria-hidden className="arrival-spark" />
           </span>
         </h1>
 
         {/* Positioning line */}
-        <Reveal delay={0.1} className="mt-[clamp(1.5rem,5vh,3rem)]">
-          <p className="measure text-[clamp(1rem,2.1vw,1.3125rem)] font-medium leading-relaxed text-muted">
-            <span className="text-ink">Developer and AI engineer</span> with a{' '}
-            <span className="text-ink">designer&rsquo;s eye</span>. I build <span className="text-ink">accessible</span>
-            , <span className="text-ink">expressive</span> interfaces for the web. Currently at{' '}
-            <span className="text-accent">NAV</span>.
-          </p>
-        </Reveal>
+        <p className="measure mt-[clamp(1.5rem,5vh,3rem)] text-[clamp(1rem,2.1vw,1.3125rem)] font-medium leading-relaxed text-muted">
+          <span className="text-ink">Developer and AI engineer</span> with a{' '}
+          <span className="text-ink">designer&rsquo;s eye</span>. I build <span className="text-ink">accessible</span>,{' '}
+          <span className="text-ink">expressive</span> interfaces for the web. Currently at{' '}
+          <span className="text-accent">NAV</span>.
+        </p>
 
         {/* CTA row */}
-        <Reveal delay={0.2} className="mt-[clamp(2rem,7vh,3.5rem)]">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <MagneticButton href="#work">View work</MagneticButton>
-            <UnderlineLink href="#contact">Get in touch</UnderlineLink>
-            <UnderlineLink href="https://github.com/nimkimi" target="_blank" rel="noreferrer" className="text-muted">
-              GitHub
-            </UnderlineLink>
-          </div>
-        </Reveal>
+        <div className="mt-[clamp(2rem,7vh,3.5rem)] flex flex-wrap items-center gap-x-8 gap-y-4">
+          <MagneticButton href="#work">View work</MagneticButton>
+          <UnderlineLink href="#contact">Get in touch</UnderlineLink>
+          <UnderlineLink href="https://github.com/nimkimi" target="_blank" rel="noreferrer" className="text-muted">
+            GitHub
+          </UnderlineLink>
+        </div>
 
         {/* Scroll cue */}
         <div aria-hidden className="pointer-events-none absolute bottom-6 right-0 hidden items-center gap-3 sm:flex">
@@ -72,7 +64,7 @@ export default function Home() {
         <div className="work-list mt-2 border-t border-white/10">
           {/* Curated cut: top three only — the full list lives on /work. */}
           {work.slice(0, 3).map((c, index) => (
-            <Reveal key={c.slug} delay={index * 0.05}>
+            <Reveal key={c.slug}>
               <WorkRow c={c} index={index} />
             </Reveal>
           ))}
@@ -95,19 +87,17 @@ export default function Home() {
           className="mt-6 font-display font-bold leading-[1.02] tracking-tight"
           style={{ fontSize: 'clamp(2.75rem, 11vw, 8rem)' }}
         >
-          <span className="block overflow-hidden">
-            <Reveal>Let’s talk.</Reveal>
-          </span>
+          <Reveal>Let’s talk.</Reveal>
         </h3>
 
-        <Reveal delay={0.1} className="mt-[clamp(1.5rem,5vh,2.5rem)]">
+        <Reveal className="mt-[clamp(1.5rem,5vh,2.5rem)]">
           <p className="measure text-[clamp(1rem,2.1vw,1.3125rem)] leading-relaxed text-muted">
             I’m <span className="text-ink">open to new opportunities</span>. If what you’re building needs{' '}
             <span className="text-ink">engineering with design taste</span>, get in touch.
           </p>
         </Reveal>
 
-        <Reveal delay={0.2} className="mt-[clamp(2rem,7vh,3.5rem)]">
+        <Reveal className="mt-[clamp(2rem,7vh,3.5rem)]">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <MagneticButton href="/contact">Get in touch</MagneticButton>
             <UnderlineLink href={`mailto:${SITE_EMAIL}`} className="text-muted">

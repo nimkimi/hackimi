@@ -22,18 +22,16 @@ export default function NotFound() {
         className="font-display font-bold leading-[1.04] tracking-tight"
         style={{ fontSize: 'clamp(2.25rem, 6.5vw, 4.5rem)' }}
       >
-        <span className="block overflow-hidden">
-          <Reveal>This page doesn’t exist.</Reveal>
-        </span>
+        <Reveal>This page doesn’t exist.</Reveal>
       </h1>
 
-      <Reveal delay={0.1} className="mt-[clamp(1.5rem,5vh,2.5rem)]">
+      <Reveal className="mt-[clamp(1.5rem,5vh,2.5rem)]">
         <p className="measure text-[clamp(1rem,2vw,1.25rem)] leading-relaxed text-muted">
           The link is stale, or the address is off. Everything that does exist is a step away.
         </p>
       </Reveal>
 
-      <Reveal delay={0.2} className="mt-[clamp(1.75rem,6vh,2.75rem)]">
+      <Reveal className="mt-[clamp(1.75rem,6vh,2.75rem)]">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <MagneticButton href="/">Back home</MagneticButton>
           <UnderlineLink href="/work" className="font-mono text-xs uppercase tracking-[0.12em] text-muted">

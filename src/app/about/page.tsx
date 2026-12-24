@@ -39,17 +39,13 @@ export default function AboutPage() {
           className="font-display font-bold leading-[1.04] tracking-tight"
           style={{ fontSize: 'clamp(2.25rem, 6.5vw, 4.5rem)' }}
         >
-          <span className="block overflow-hidden">
-            <Reveal>I’m a developer and AI&nbsp;engineer</Reveal>
-          </span>
-          <span className="block overflow-hidden">
-            <Reveal delay={0.06}>
-              with a designer’s <span className="text-accent">eye.</span>
-            </Reveal>
-          </span>
+          <Reveal>I’m a developer and AI&nbsp;engineer</Reveal>
+          <Reveal>
+            with a designer’s <span className="text-accent">eye.</span>
+          </Reveal>
         </h1>
 
-        <Reveal delay={0.12} className="mt-[clamp(1.5rem,5vh,2.5rem)]">
+        <Reveal className="mt-[clamp(1.5rem,5vh,2.5rem)]">
           <p className="measure text-[clamp(1rem,2vw,1.25rem)] leading-relaxed text-muted">
             I build <span className="text-ink">accessible</span>, <span className="text-ink">expressive</span>{' '}
             interfaces with React, TypeScript, and Kotlin. Engineering comes first. But a feel for typography, motion,
@@ -58,7 +54,7 @@ export default function AboutPage() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.2} className="mt-[clamp(1.75rem,6vh,2.75rem)]">
+        <Reveal className="mt-[clamp(1.75rem,6vh,2.75rem)]">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <MagneticButton href="/contact">Get in touch</MagneticButton>
             {about.profiles.map((profile) => (
@@ -81,8 +77,8 @@ export default function AboutPage() {
         <SectionLabel>Experience</SectionLabel>
 
         <div className="mt-6 border-t border-white/10">
-          {about.experience.map((exp, i) => (
-            <Reveal key={`${exp.company}-${exp.title}`} delay={i * 0.04}>
+          {about.experience.map((exp) => (
+            <Reveal key={`${exp.company}-${exp.title}`}>
               <div className="grid grid-cols-1 gap-y-3 border-b border-white/10 py-7 md:grid-cols-[10rem_1fr] md:gap-x-8">
                 <div className="flex flex-col gap-1">
                   <span className="font-mono text-xs tabular-nums tracking-tight text-muted">{exp.period}</span>
@@ -139,8 +135,8 @@ export default function AboutPage() {
         <SectionLabel>Education</SectionLabel>
 
         <div className="mt-6 border-t border-white/10">
-          {about.education.map((edu, i) => (
-            <Reveal key={`${edu.institution}-${edu.degree}`} delay={i * 0.04}>
+          {about.education.map((edu) => (
+            <Reveal key={`${edu.institution}-${edu.degree}`}>
               <div className="grid grid-cols-1 gap-y-2 border-b border-white/10 py-6 md:grid-cols-[10rem_1fr] md:gap-x-8">
                 <span className="font-mono text-xs tabular-nums tracking-tight text-muted">{edu.period}</span>
                 <div>
@@ -166,7 +162,7 @@ export default function AboutPage() {
       <section className="mt-[clamp(4rem,12vh,7rem)] grid grid-cols-1 gap-x-12 gap-y-12 lg:grid-cols-2">
         <div>
           <SectionLabel>Technical</SectionLabel>
-          <Reveal delay={0.04}>
+          <Reveal>
             <ul className="mt-6 flex flex-wrap gap-2">
               {about.skills.technical.map((skill) => (
                 <li
@@ -183,8 +179,8 @@ export default function AboutPage() {
         <div>
           <SectionLabel>Languages</SectionLabel>
           <div className="mt-6 border-t border-white/10">
-            {about.languages.map((language, i) => (
-              <Reveal key={language.name} delay={i * 0.03}>
+            {about.languages.map((language) => (
+              <Reveal key={language.name}>
                 <div className="flex items-center justify-between gap-4 border-b border-white/10 py-3">
                   <span className="text-sm">{language.name}</span>
                   <span aria-hidden className="flex gap-1.5">
@@ -206,7 +202,7 @@ export default function AboutPage() {
 
         <div>
           <SectionLabel>Interests</SectionLabel>
-          <Reveal delay={0.04}>
+          <Reveal>
             <ul className="mt-6 flex flex-wrap gap-2">
               {about.interests.map((interest) => (
                 <li

@@ -78,20 +78,65 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Content slides up from behind its own bottom edge while it enters the
+     viewport. Outside that range, and without support, it is in its natural
+     state. The slide is shorter than the range, so a block that is tall or
+     sits at the end of the page always finishes, and never longer than the page
+     has scrolled, so nothing in the first screen is hidden at load. An ancestor with
+     `overflow: hidden` is a scroll container and stops the motion: use `clip`. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .reveal {
+      animation-name: reveal, scrolled;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-timeline: view(), scroll(root);
+      animation-range:
+        entry 0% entry min(100%, 20vh),
+        0 10vh;
+    }
+    /* Keyboard focus may land in a block that is still sliding in. */
+    .reveal:focus-within {
+      animation-name: none;
+    }
+  }
+}
+
+@property --scrolled {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 9999px;
+}
+
+@keyframes scrolled {
+  from {
+    --scrolled: 0px;
+  }
+  to {
+    --scrolled: 10vh;
+  }
+}
+
+@keyframes reveal {
+  from {
+    translate: 0 min(100%, 10vh, var(--scrolled));
+    clip-path: inset(0 0 min(100%, 10vh, var(--scrolled)));
+  }
+  to {
+    translate: 0;
+    clip-path: inset(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  /* The signature arrival overlay is server-rendered, so the browser can paint
-     it (a full-screen dark cover plus the lime monogram) before React hydrates.
-     No JavaScript runs early enough to prevent that; a stylesheet does. This
-     rule — not the layout effect — is what actually honours the skip contract:
-     under reduced motion the overlay is never painted at all. */
-  [data-arrival-overlay] {
-    display: none;
   }
 }

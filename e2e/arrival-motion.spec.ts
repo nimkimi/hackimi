@@ -1,81 +1,108 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
-/**
- * Signature arrival animation + motion behavior.
- *
- * DOM markers (see src/components/intro/Preloader.tsx, src/app/page.tsx,
- * src/components/motion/Reveal.tsx):
- *  - Preloader overlay: a fixed inset-0 `[aria-hidden]` div containing
- *    `#aperture-mask`. It unmounts entirely once the arrival completes; under
- *    reduced motion the stylesheet hides it before first paint and the unmount
- *    follows on a microtask.
- *  - Hero <h1> renders "Nima Hakimi" (the period rides on the same line).
- *  - "Selected Work" / "Contact" headings live further down,
- *    each gated by a masked scroll Reveal (inline transform: translateY(...)).
- */
+/** Arrival animations in flight, without the root clock that marks the arrival as played. */
+const arrivalAnimations = (page: Page) =>
+  page.evaluate(() =>
+    document
+      .getAnimations()
+      .map((animation) => ({
+        name: (animation as CSSAnimation).animationName ?? '',
+        end: Number(animation.effect?.getComputedTiming().endTime),
+      }))
+      .filter(({ name }) => name.startsWith('arrival-') && name !== 'arrival-clock')
+  );
 
-const overlay = (page: import('@playwright/test').Page) =>
-  page.locator('div[aria-hidden].fixed.inset-0:has(#aperture-mask)');
+const nameHeading = (page: Page) => page.getByRole('heading', { name: 'Nima Hakimi' });
 
-test.describe('arrival animation (motion allowed)', () => {
-  test('plays the arrival, then reveals hero + content (nothing stuck hidden)', async ({ page }) => {
+test.describe('arrival', () => {
+  test('is over within 1.2 seconds and shifts no layout', async ({ page }) => {
+    await page.addInitScript(() => {
+      const seen = window as unknown as { ends: number[]; shift: number };
+      seen.ends = [];
+      seen.shift = 0;
+      document.addEventListener('animationstart', (event) => {
+        if (!event.animationName.startsWith('arrival-') || event.animationName === 'arrival-clock') return;
+        for (const animation of document.getAnimations()) {
+          if ((animation as CSSAnimation).animationName === event.animationName) {
+            seen.ends.push(Number(animation.effect?.getComputedTiming().endTime));
+          }
+        }
+      });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) seen.shift += (entry as unknown as { value: number }).value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto('/');
+    await page.waitForTimeout(1500);
+
+    const { ends, shift } = await page.evaluate(() => {
+      const seen = window as unknown as { ends: number[]; shift: number };
+      return { ends: seen.ends, shift: seen.shift };
+    });
+    expect(ends.length).toBeGreaterThan(0);
+    expect(Math.max(...ends)).toBeLessThanOrEqual(1200);
+    expect(shift).toBeLessThan(0.01);
+  });
+
+  test('does not replay when an in-app link leads back home', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(1500);
+
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await nav.getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await nav.getByRole('link', { name: /home/ }).click();
+    await expect(nameHeading(page)).toBeVisible();
+
+    expect(await arrivalAnimations(page)).toEqual([]);
+  });
+
+  for (const width of [320, 390, 768, 896, 1280]) {
+    test(`keeps the mark clear of the text at ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+
+      const mark = (await page.locator('.arrival-mark:visible').boundingBox())!;
+      for (const text of await page.locator('#top :is(h1, p, a, .mono-label):visible').all()) {
+        const box = (await text.boundingBox())!;
+        const apart =
+          box.x + box.width <= mark.x ||
+          mark.x + mark.width <= box.x ||
+          box.y + box.height <= mark.y ||
+          mark.y + mark.height <= box.y;
+        expect(apart, await text.innerText()).toBe(true);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows the name and the logo, with nothing on top', async ({ page }) => {
     await page.goto('/');
 
-    // The animated overlay mounts on a real page load and carries the aperture
-    // mask. It may already be tearing down by the time we look, so we don't
-    // hard-require catching it mid-play; the load-bearing assertions are that
-    // it is gone and the content is revealed shortly after.
-    const apertureMask = page.locator('#aperture-mask');
-
-    // Within the ~2.1s choreography the hero name reveals and the overlay
-    // unmounts. Generous timeout to absorb dev-server + animation timing.
-    const heading = page.getByRole('heading', { name: 'Nima Hakimi' });
-    await expect(heading).toBeVisible({ timeout: 3000 });
-
-    // Overlay must be gone/hidden — it unmounts (returns null) on completion.
-    await expect(overlay(page)).toHaveCount(0, { timeout: 3000 });
-    await expect(apertureMask).toHaveCount(0, { timeout: 3000 });
-
-    // Critically: no content is permanently stranded behind the masked
-    // reveals. Scroll the work section into view and assert it becomes visible.
-    const workHeading = page.getByRole('heading', { name: /selected work/i });
-    await workHeading.scrollIntoViewIfNeeded();
-    await expect(workHeading).toBeVisible({ timeout: 3000 });
-
-    // At least one project title in the work list becomes visible too.
-    const firstWorkRow = page.locator('.work-list a').first();
-    await firstWorkRow.scrollIntoViewIfNeeded();
-    await expect(firstWorkRow).toBeVisible({ timeout: 3000 });
+    // A trial click fails when another element would receive it.
+    await nameHeading(page).click({ trial: true });
+    await expect(page.locator('#nav-logo-slot svg')).toBeVisible();
   });
 });
 
 test.describe('reduced motion', () => {
-  test('skips the animated preloader and shows content instantly', async ({ page }) => {
-    // NOTE: in this Playwright build, `test.use({ reducedMotion })` did not
-    // propagate to `window.matchMedia('(prefers-reduced-motion: reduce)')`,
-    // which is exactly what the Preloader / Reveal read. An explicit
-    // `emulateMedia` call before navigation does make matchMedia report
-    // `reduce`, so the skip path is genuinely exercised.
+  // emulateMedia, because test.use({ reducedMotion }) does not reach matchMedia here.
+  test('rests on the still from the start', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
 
-    // Under reduced motion the overlay is never painted: the stylesheet rule
-    // `[data-arrival-overlay] { display: none }` resolves before the first
-    // paint, which is the only thing that can — the overlay is server-rendered,
-    // so the browser can paint it before React hydrates. The layout effect then
-    // unmounts the already-invisible node on a microtask. Nothing ever covers
-    // the page, so the hero is readable immediately.
-    const heading = page.getByRole('heading', { name: 'Nima Hakimi' });
-    await expect(heading).toBeVisible({ timeout: 1000 });
+    await expect(nameHeading(page)).toBeVisible();
+    await expect(page.locator('.arrival-mark:visible .arrival-ink')).toHaveCSS('opacity', '0.5');
+    expect(await arrivalAnimations(page)).toEqual([]);
 
-    // The overlay (aperture mask) must not be present/blocking.
-    await expect(overlay(page)).toHaveCount(0, { timeout: 1000 });
-
-    // Selected Work content is rendered statically (Reveal renders children
-    // without the transform under reduced motion).
     const workHeading = page.getByRole('heading', { name: /selected work/i });
     await workHeading.scrollIntoViewIfNeeded();
-    await expect(workHeading).toBeVisible({ timeout: 1000 });
+    await expect(workHeading).toBeVisible();
   });
 });
 
@@ -83,13 +110,7 @@ test.describe('scroll reveal', () => {
   test('sections further down reveal as they enter the viewport', async ({ page }) => {
     await page.goto('/');
 
-    // Let the arrival settle and the hero appear.
-    await expect(page.getByRole('heading', { name: 'Nima Hakimi' })).toBeVisible({ timeout: 3000 });
-
-    // Contact closing moment, well below the fold behind a Reveal.
-    const contact = page.getByRole('heading', {
-      name: /open to new roles/i,
-    });
+    const contact = page.getByRole('heading', { name: /open to new roles/i });
     await contact.scrollIntoViewIfNeeded();
     await expect(contact).toBeVisible({ timeout: 3000 });
   });

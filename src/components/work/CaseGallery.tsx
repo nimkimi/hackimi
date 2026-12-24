@@ -35,8 +35,8 @@ export function CaseGallery({ images }: { images?: CaseImage[] }) {
         <h2 className="mono-label text-muted">More screens</h2>
       </Reveal>
       <div className="mt-7 grid gap-x-[clamp(16px,3vw,28px)] gap-y-[clamp(2rem,5vh,3rem)] sm:grid-cols-2">
-        {rest.map((image, i) => (
-          <Reveal key={image.src} delay={i * 0.06}>
+        {rest.map((image) => (
+          <Reveal key={image.src}>
             <CaseFigure image={image} sizes="(min-width: 640px) 50vw, 100vw" />
           </Reveal>
         ))}

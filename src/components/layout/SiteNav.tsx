@@ -17,12 +17,6 @@ const NAV_ITEMS: NavItem[] = [
 
 /**
  * Sticky primary site navigation.
- *
- * Left holds `#nav-logo-slot` — the landing target for the arrival animation.
- * The monogram is rendered visible by default so no-JS, reduced-motion, and
- * repeat-visit users always see the logo; the Preloader only hides/reveals it
- * when it actually plays the intro. Sits at `z-40`, below the intro overlay
- * (`z-60`).
  */
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -50,7 +44,6 @@ export default function SiteNav() {
   return (
     <nav aria-label="Primary" className="sticky top-0 z-40 border-b border-white/10 bg-dark/70 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-6">
-        {/* Logo slot — arrival animation landing target. Visible by default. */}
         <Link
           id="nav-logo-slot"
           href="/"

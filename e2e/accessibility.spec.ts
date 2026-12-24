@@ -1,10 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Run with reduced motion so the intro/arrival animation does not destabilize
+// Run with reduced motion so the arrival and scroll reveals do not destabilize
 // the axe scan (elements mid-transition can yield flaky color-contrast / hidden
-// node results). emulateMedia (not test.use) actually propagates to
-// window.matchMedia, which Preloader/Reveal read for the skip path.
+// node results).
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });

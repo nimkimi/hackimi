@@ -1,0 +1,203 @@
+/*
+  The signature arrival. The base rules are the finished still; motion is only
+  added under prefers-reduced-motion: no-preference, and nothing here ever
+  hides the name.
+*/
+.arrival-hero {
+  --name-size: clamp(2.75rem, 9vw, 7rem);
+  /* From the period back to where the pen leaves the last stem. */
+  --spark-x: calc(min(32rem, 100vw - 2rem) - var(--name-size) * 6.1 - 0.75rem);
+  --spark-y: calc(-4.25rem - 4vh - var(--name-size) * 0.75);
+  position: relative;
+  display: flex;
+  min-height: 88svh;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 1rem 6rem;
+}
+
+.arrival-name {
+  font-size: var(--name-size);
+}
+
+.arrival-mark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.arrival-mark--tall {
+  display: none;
+}
+.arrival-mark--wide {
+  width: 100%;
+  max-width: 32rem;
+  margin-bottom: 2.5rem;
+}
+
+.arrival-ink {
+  stroke: #f5f5f0;
+  opacity: 0.5;
+}
+.arrival-lime {
+  stroke: #c6ff3d;
+  opacity: 0;
+}
+.arrival-mark g > g:nth-child(even) {
+  stroke: #0e0e10;
+}
+
+@media (min-width: 56rem) {
+  .arrival-hero {
+    --name-column: calc(var(--name-size) * 6.5);
+    --mark-width: calc(min(72rem, 100vw) - 5rem - var(--name-column));
+    --spark-x: calc(var(--mark-width) + 0.75rem + var(--name-size) * 0.4);
+    --spark-y: calc(4.5rem - var(--mark-width) * 0.8);
+    padding-block: 6rem;
+    padding-right: calc(100% - var(--name-column));
+  }
+  .arrival-name {
+    white-space: nowrap;
+  }
+  .arrival-mark--wide {
+    display: none;
+  }
+  .arrival-mark--tall {
+    position: absolute;
+    top: 4.5rem;
+    left: calc(var(--name-column) + 2rem);
+    display: block;
+    width: var(--mark-width);
+    height: calc(100% - 9rem);
+  }
+}
+
+/* The period of the name, where the spark lands. */
+.arrival-period {
+  position: relative;
+  display: inline-block;
+  color: #c6ff3d;
+}
+.arrival-spark,
+.arrival-spark::before,
+.arrival-spark::after {
+  position: absolute;
+  width: 0.25em;
+  height: 0.2em;
+}
+.arrival-spark {
+  bottom: 0.19em;
+  left: 0.03em;
+}
+.arrival-spark::before,
+.arrival-spark::after {
+  inset: 0;
+  content: '';
+  opacity: 0;
+}
+.arrival-spark::before {
+  background: #c6ff3d;
+}
+.arrival-spark::after {
+  border: 1px solid #c6ff3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The root keeps this clock across in-app navigation, so coming back to the
+     home page shows the still instead of playing the arrival again. */
+  :root {
+    animation: arrival-clock 1ms 1.3s forwards;
+  }
+
+  .arrival-ink {
+    animation: arrival-appear 400ms 700ms ease-out backwards;
+  }
+  .arrival-lime {
+    animation: arrival-dry 400ms 750ms ease-in-out backwards;
+  }
+  .arrival-lime path {
+    stroke-dasharray: 1 2;
+    animation: arrival-draw 480ms cubic-bezier(0.6, 0, 0.3, 1) backwards;
+  }
+  .arrival-lime path:nth-child(2) {
+    animation-duration: 240ms;
+    animation-delay: 330ms;
+  }
+  .arrival-lime path:nth-child(3) {
+    animation-duration: 160ms;
+    animation-delay: 470ms;
+  }
+  .arrival-lime path:nth-child(4) {
+    animation-duration: 220ms;
+    animation-delay: 540ms;
+  }
+
+  /* Sideways and downward easing differ, which bends the flight into an arc. */
+  .arrival-spark {
+    animation: arrival-fly-x 280ms 720ms cubic-bezier(0.2, 0.6, 0.4, 1) backwards;
+  }
+  .arrival-spark::before {
+    animation: arrival-fly-y 280ms 720ms cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  .arrival-spark::after {
+    animation: arrival-pulse 220ms 980ms ease-out;
+  }
+
+  @container style(--arrival: over) {
+    .arrival-ink,
+    .arrival-lime,
+    .arrival-lime path,
+    .arrival-spark,
+    .arrival-spark::before,
+    .arrival-spark::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes arrival-clock {
+  from,
+  to {
+    --arrival: over;
+  }
+}
+@keyframes arrival-draw {
+  /* A hair past 1, or the round cap shows as a dot before the pen arrives. */
+  from {
+    stroke-dashoffset: 1.01;
+  }
+}
+@keyframes arrival-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes arrival-dry {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes arrival-fly-x {
+  from {
+    transform: translateX(var(--spark-x));
+  }
+}
+@keyframes arrival-fly-y {
+  from {
+    opacity: 1;
+    transform: translateY(var(--spark-y));
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes arrival-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
