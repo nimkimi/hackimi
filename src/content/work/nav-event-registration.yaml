@@ -1,0 +1,56 @@
+order: 2
+title: NAV event app
+fullTitle: NAV Internal Event Registration
+year: 2023
+role: "Lead designer & developer (summer internship)"
+stack: ["Next.js", "TypeScript", "Kotlin", "Ktor", "PostgreSQL"]
+summary: >-
+  The tool NAV uses to register and run internal events. I led the build as a summer intern, and it
+  turned into a full-time job.
+
+# The home page tells it shorter.
+home:
+  station: >-
+    I led it as a summer intern. NAV runs its internal events on it.
+  lead: >-
+    NAV runs its internal events on an app I led as a summer intern.
+  text: >-
+    Anyone at NAV had to be able to sign up in seconds, without instructions. I owned the user flows and
+    the design, and built both the frontend and the API.
+  meta: >-
+    Lead designer and developer. Next.js, Kotlin and PostgreSQL, 2023. Internal, so there is no public
+    link.
+
+story:
+  context:
+    heading: Events ran on spreadsheets and email
+    text: >-
+      NAV IT, the tech arm of Norway’s Labour and Welfare Administration, was organising internal
+      events over spreadsheets and email in 2023, and that did not scale across one of the country’s
+      largest public-sector tech organisations. My internship brief was to build a better way to
+      register for and manage internal events.
+  role:
+    heading: I led it, on both sides of the API
+    text: >-
+      It was a full-stack role: I led the planning, design, and development, owning the user flows
+      and information design as well as the implementation on both sides of the API.
+  problem:
+    heading: Sign up in seconds, without instructions
+    text: >-
+      Any employee had to be able to sign up for an event in seconds, without instructions, while
+      organisers needed enough structure to manage capacity and attendance. The design job was
+      compressing a sprawling manual workflow into a few obvious screens; the engineering job, a
+      data model for events, registrations, and capacity behind a typed Kotlin API.
+  approach:
+    heading: Two jobs, two short paths
+    text: >-
+      I split the flows by job, registering as an attendee and administering an event, and kept each
+      path short enough to need no explanation. The backend is a Kotlin/Ktor service over
+      PostgreSQL; the frontend is React with Next.js in TypeScript. Working inside NAV’s platform
+      meant meeting public-sector reliability and accessibility requirements from the start.
+  result:
+    heading: The summer project became a job
+    text: >-
+      It became NAV’s primary platform for internal events, more adoption than a summer project
+      usually gets, and it turned the internship into a full-time frontend role at NAV IT, where I
+      now work on platform services for nav.no. It is an internal tool, so there is no public link.

@@ -1,0 +1,21 @@
+---
+import { experience } from '../../content/home'
+---
+
+<section aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience</h2>
+  <ol>
+    {experience.map(({ title, text, when }) => <li><h3>{title}</h3><p>{text}</p><p class="soft">{when}</p></li>)}
+  </ol>
+  <p class="links"><a href="/about">More about me</a></p>
+</section>
+
+<style>
+  section { padding: clamp(4rem, 8vw, 8.5rem) var(--gut) 0; }
+  ol { margin: clamp(1.5rem, 3vw, 3rem) 0 1.25rem; }
+  li {
+    display: grid; grid-template-columns: 4fr 5fr 2fr; gap: .25rem clamp(1.5rem, 4vw, 5rem);
+    padding: 1.5rem 0; border-top: 1px solid var(--hair);
+  }
+  @media (max-width: 900px) { li { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,98 @@
+---
+/** Concert Radar at work: the line is the distance from Bergen, and the circle is how far you would travel. */
+import { citiesWithin, reachSentence } from '../lib/radar'
+
+const start = 180
+const cities = [
+  { name: 'Voss', km: 65, minor: true },
+  { name: 'Haugesund', km: 109, minor: true },
+  { name: 'Stavanger', km: 160 },
+  { name: 'Ålesund', km: 235, minor: true },
+  { name: 'Oslo', km: 305 },
+  { name: 'Trondheim', km: 429 },
+]
+---
+
+<radar-axis role="group" aria-label="Concert Radar, a working example" style={`--km: ${start}`}>
+  <div class="axis on-line">
+    <div class="reach" aria-hidden="true"></div>
+    <p class="home">Bergen</p>
+    <ul>
+      {
+        cities.map(({ name, km, minor }) => (
+          <li class:list={{ minor, near: km <= start }} style={`--at: ${km}`} data-km={km}>
+            {name} <span>{km} km</span>
+          </li>
+        ))
+      }
+    </ul>
+    <input
+      class="needs-script"
+      type="range"
+      min="0"
+      max="460"
+      step="5"
+      value={start}
+      aria-label="Distance from Bergen"
+      aria-valuetext={`${start} km`}
+    />
+  </div>
+  <p class="says">{reachSentence(start, citiesWithin(start, cities))}</p>
+  <p class="soft small">
+    Real distances, example shows.<span class="needs-script"> Drag the edge to change how far you would travel.</span>
+  </p>
+</radar-axis>
+
+<style>
+  /* --u is one kilometre, --x is Bergen. */
+  radar-axis { --u: calc((85vw - 2 * var(--gut)) / 440); --x: calc(9vw - var(--gut)); display: block; isolation: isolate; }
+  .axis { --mid: 0px; height: 6.25rem; }
+  .reach {
+    position: absolute; z-index: -1; left: calc(var(--x) - var(--u) * 460); bottom: 100%;
+    width: calc(var(--u) * 920); height: calc(var(--u) * 460); border-radius: 100vw 100vw 0 0;
+    background: var(--blush); box-shadow: inset 0 0 0 4px var(--pink);
+    transform-origin: bottom; transform: scale(calc(var(--km) / 460));
+  }
+  li, .home {
+    position: absolute; left: calc(var(--x) + var(--u) * var(--at, 0)); top: 1.5rem; translate: -50% 0;
+    text-align: center; line-height: 1.25; font-weight: 500; white-space: nowrap;
+  }
+  li span { display: block; font-weight: 400; color: var(--soft); }
+  li::before, .home::before {
+    content: ""; position: absolute; left: calc(50% - 11px); top: calc(-1.5rem - 11px); width: 22px; height: 22px;
+    border: 3px solid var(--ink); border-radius: 50%; background: var(--paper);
+    transition: background-color .2s, transform .35s var(--settle);
+  }
+  .near::before { background: var(--pink); border-color: var(--pink); transform: scale(1.25); }
+  .home::before { background: var(--ink); }
+  .says { font-size: clamp(1.25rem, 1.7vw, 1.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; }
+  .small { margin-top: .5rem; }
+
+  /* Only the edge of the circle can be taken hold of, so that a finger can still scroll the page here. */
+  input {
+    position: absolute; z-index: 1; left: calc(var(--x) - 1.375rem); top: -1.375rem;
+    width: calc(var(--u) * 460 + 2.75rem); height: 2.75rem; margin: 0; appearance: none; background: none;
+    cursor: grab; touch-action: pan-y; pointer-events: none;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none; pointer-events: auto; width: 2.75rem; height: 2.75rem; border: 0;
+    background: linear-gradient(var(--ink) 0 0) center / 8px 100% no-repeat;
+  }
+  input::-moz-range-thumb {
+    pointer-events: auto; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0;
+    background: linear-gradient(var(--ink) 0 0) center / 8px 100% no-repeat;
+  }
+  input:focus-visible { outline: 0; }
+  input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ink); }
+  input:focus-visible::-moz-range-thumb { outline: 3px solid var(--ink); }
+
+  @media (max-width: 1100px) { .minor { display: none; } }
+  @media (max-width: 600px) {
+    radar-axis { --u: calc((100vw - 5.5rem) / 440); --x: .5rem; }
+    .axis { font-size: .95rem; }
+  }
+</style>
+
+<script>
+  import '../scripts/radar-axis'
+</script>

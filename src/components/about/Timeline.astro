@@ -1,0 +1,62 @@
+---
+/** Ten years to scale: study in outline, work in full, and the job that is still going runs off the page. */
+import { education, experience } from '../../content/about'
+
+const years = (date: string) => Number(date.slice(0, 4)) + (Number(date.slice(5)) - 1) / 12
+const today = new Date().toISOString().slice(0, 7)
+
+const first = 2014
+const span = years(today) - first
+const place = (date: string) => `${(((years(date) - first) / span) * 100).toFixed(2)}%`
+
+const rows = [
+  ...education.map((study) => ({ ...study, name: study.school, work: false })),
+  ...experience.map((job) => ({ ...job, name: job.company, work: true })),
+].sort((a, b) => a.from.localeCompare(b.from))
+const ticks = [2014, 2016, 2018, 2020, 2022, 2024, 2026]
+---
+
+<figure aria-label="Timeline, 2014 to now">
+  <ol>
+    {
+      rows.map(({ name, title, from, to, work }, i) => (
+        <li class:list={{ work, going: !to }} style={`--from: ${place(from)}; --to: ${place(to ?? today)}; --start: ${0.2 + i * 0.09}s`}>
+          <i />
+          <span class:list={{ before: years(to ?? today) - first > span * 0.7 }}>{name}<b>, {title}</b></span>
+        </li>
+      ))
+    }
+  </ol>
+  <p aria-hidden="true">{ticks.map((year) => <span style={`left: ${place(`${year}-01`)}`}>{year}</span>)}</p>
+</figure>
+
+<style>
+  figure { padding: clamp(2.5rem, 5vw, 5rem) var(--gut) 0; overflow-x: clip; }
+  ol { display: grid; gap: .5rem; padding-bottom: 1.25rem; }
+  li { position: relative; height: clamp(2rem, 3.2vw, 3.5rem); font-size: clamp(1rem, 1.3vw, 1.5rem); }
+  i {
+    position: absolute; inset: 0 calc(100% - var(--to)) 0 var(--from); min-width: 6px;
+    box-shadow: inset 0 0 0 var(--wire) var(--ink); animation: grow .8s var(--start) var(--ease-out) backwards;
+    transform-origin: left;
+  }
+  .work i { background: var(--ink); }
+  .going i { right: calc(var(--gut) * -1); }
+  /* The name stands on the side of the bar where there is room for it. */
+  span { position: absolute; top: 50%; left: calc(var(--to) + .75rem); translate: 0 -50%; white-space: nowrap; font-weight: 500; }
+  .before { left: auto; right: calc(100% - var(--from) + .75rem); }
+  b { font-weight: 400; color: var(--soft); }
+  /* The line, with the years on it. */
+  p { position: relative; height: 2.75rem; }
+  p::before {
+    content: ""; position: absolute; top: 0; left: calc(var(--gut) * -1); width: 100vw; height: var(--wire); background: var(--ink);
+  }
+  p span { top: 0; translate: 0; padding-top: .8rem; font-size: 1rem; font-weight: 400; color: var(--soft); }
+  p span::before { content: ""; position: absolute; left: 0; top: 0; width: var(--wire); height: .75rem; background: var(--ink); }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (max-width: 900px) { b { display: none; } }
+  @media (max-width: 600px) {
+    li span { width: max-content; max-width: calc(100% - var(--to)); white-space: normal; line-height: 1.05; }
+    .before { max-width: calc(var(--from) - .75rem); }
+    p span:nth-child(even) { display: none; }
+  }
+</style>

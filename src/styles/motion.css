@@ -1,0 +1,42 @@
+/* The motion every page shares. What a drawing does by itself is beside that drawing. */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@layer base {
+  /* A drawing that is drawn from left to right as it scrolls into view. Without support for that it is just there. */
+  @supports (animation-timeline: view()) {
+    .unroll {
+      animation: unroll linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 48%;
+    }
+  }
+  @keyframes unroll {
+    from {
+      clip-path: inset(-20% 100% -20% -50vw);
+    }
+    to {
+      clip-path: inset(-20% -50vw);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: this has to win over every component. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the same. */
+    transition: none !important;
+  }
+}

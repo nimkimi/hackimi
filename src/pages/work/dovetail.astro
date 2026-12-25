@@ -1,0 +1,56 @@
+---
+import Figure from '../../components/case/Figure.astro'
+import Story from '../../components/case/Story.astro'
+import AdvisedJoint from '../../drawings/AdvisedJoint.astro'
+import Case from '../../layouts/Case.astro'
+import { project } from '../../lib/work'
+
+const { story } = project('dovetail').data
+
+/** A hundred edits on the first day, evenly mixed. It spoke on 71 of them. */
+const edits = Array.from({ length: 100 }, (_, i) => ({ x: 3.6 + i * 7.2, spoke: (i * 71) % 100 < 71 }))
+const mark = (reach: number) => (edit: { x: number }) => `M${edit.x.toFixed(1)}-${reach}V${reach}`
+---
+
+<Case slug="dovetail">
+  <div slot="opening" class="opening on-line" data-play style="--start: .25s"><AdvisedJoint /></div>
+  <p slot="opening" class="soft small note">The advice shown is an example.</p>
+
+  <Story {...story.context} />
+  <Story {...story.role} />
+  <Story {...story.problem}>
+    <Figure height={96} caption="A hundred edits on day one. It spoke on the 71 tall ones, and that is how advice becomes wallpaper.">
+      <path class="spoke" d={edits.filter((edit) => edit.spoke).map(mark(44)).join('')} />
+      <path class="silent" d={edits.filter((edit) => !edit.spoke).map(mark(9)).join('')} />
+    </Figure>
+  </Story>
+  <Story {...story.approach}>
+    <ul class="cues on-line">
+      <li><i></i><b>Nothing</b> for a cosmetic change</li>
+      <li><i class="block"></i><b>A full teaching block</b> once in a fresh context</li>
+      <li><i class="one"></i><b>One line</b> when it comes up again</li>
+    </ul>
+  </Story>
+  <Story {...story.result}>
+    <Figure height={86} caption="One cue in ten was a nudge to reuse code, on a file that already existed. That one is gone.">
+      {Array.from({ length: 10 }, (_, i) => <rect class:list={['cue', { gone: i === 6 }]} x={i * 73.300} y="-30" width="60" height="60" />)}
+    </Figure>
+  </Story>
+</Case>
+
+<style>
+  .opening { --mid: calc((100vw - 2 * var(--gut)) * 130 / 620); margin: max(0rem, 2.5rem - 4vw) var(--gut) 0; }
+  .note { padding: 0 var(--gut); }
+  .spoke, .silent { stroke: var(--ink); stroke-width: 3.600; }
+  .silent { stroke: #7d8593; }
+  .cue { fill: var(--ink); }
+  .gone { fill: var(--paper); stroke: #7d8593; stroke-width: 3; stroke-dasharray: 3 6; }
+
+  /* How much is said, as how much is in the way of the line. */
+  .cues { --mid: clamp(3.5rem, 8vw, 9rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 4vw, 5rem); }
+  .cues i { position: relative; display: flex; align-items: center; height: calc(var(--mid) * 2); margin-bottom: 1rem; }
+  .cues i::before { content: ""; width: 100%; background: var(--ink); }
+  .block::before { height: 100%; }
+  .one::before { height: 18%; }
+  .cues b { display: block; font-size: clamp(1.125rem, 1.8vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; }
+</style>

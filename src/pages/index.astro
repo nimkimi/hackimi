@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets'
+import landing from '../assets/concert-radar-landing.jpg'
+import Ending from '../components/home/Ending.astro'
+import Experience from '../components/home/Experience.astro'
+import Hero from '../components/home/Hero.astro'
+import Project from '../components/home/Project.astro'
+import Tools from '../components/home/Tools.astro'
+import NavTimeline from '../components/NavTimeline.astro'
+import RadarAxis from '../components/RadarAxis.astro'
+import SonariQueue from '../components/SonariQueue.astro'
+import { site } from '../content/site'
+import Page from '../layouts/Page.astro'
+import { project } from '../lib/work'
+
+---
+
+<Page description={site.description}>
+  <Hero />
+  <div class="night"><Project project={project('sonari')}><SonariQueue /></Project></div>
+  <Project project={project('nav-event-registration')}><NavTimeline /></Project>
+  <div class="radar">
+    <Project project={project('concert-radar')}>
+      <Image
+        slot="picture"
+        src={landing}
+        format="avif"
+        widths={[400, 800, 1280]}
+        sizes="(max-width: 900px) 92vw, 44vw"
+        alt="Concert Radar’s landing page: “Never miss a show from an artist you actually listen to.”"
+      />
+      <RadarAxis />
+    </Project>
+  </div>
+  <Tools />
+  <Experience />
+  <Ending />
+</Page>
+
+<style>
+  .night { padding-bottom: clamp(2.5rem, 4.5vw, 5rem); }
+  /* The circle rises from the line into the space beside the words, so the intro leaves room for it. */
+  .radar { --u: calc((85vw - 2 * var(--gut)) / 440); overflow: clip; padding-bottom: 1px; }
+  .radar :global(.intro) { grid-template-columns: 1fr 1fr; min-height: calc(var(--u) * 180 + clamp(10rem, 13vw, 16rem)); }
+  .radar :global(.text) { max-width: none; }
+  .radar :global(.text p) { max-width: 38rem; }
+  .radar :global(.part) { padding-top: 0; }
+  .radar :global(img) { display: block; width: 100%; height: auto; border-radius: var(--round); margin-bottom: 1.5rem; }
+  @media (max-width: 900px) {
+    /* The drawing comes before the screenshot, so that a jump lands on it. */
+    .radar :global(section) { display: grid; grid-template-columns: 100%; }
+    .radar :global(:is(.intro, .text)) { display: contents; }
+    .radar :global(.intro > div:first-child), .radar :global(.text > p) { margin: 0 var(--gut); }
+    .radar :global(.text > p) { margin-top: .75rem; }
+    .radar :global(.part) { padding-top: calc(var(--u) * 180 + 2rem); }
+    .radar :global(img) { order: 1; width: calc(100% - 2 * var(--gut)); margin: 1.5rem var(--gut) 0; }
+  }
+  @media (max-width: 600px) { .radar { --u: calc((100vw - 5.5rem) / 440); } }
+</style>
+
+<script>
+  import { onArrival, replay } from '../scripts/play'
+
+  for (const part of document.querySelectorAll<HTMLElement>('[data-play-on-arrival]')) {
+    onArrival(part, part.querySelector('svg')!, () => replay(part))
+  }
+</script>

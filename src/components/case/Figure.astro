@@ -1,0 +1,22 @@
+---
+/** A drawing across the page with the line running through it, and a sentence that says what it shows. */
+interface Props {
+  /** The drawing is 720 wide and this high, with the line at y = 0. */
+  height: number
+  caption: string
+}
+const { height, caption } = Astro.props
+---
+
+<figure>
+  <div class="on-line" style={`--mid: ${(height / 720) * 50}cqw`}>
+    <svg class="unroll" viewBox={`0 ${-height / 2} 720 ${height}`} aria-hidden="true"><slot /></svg>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  figure { container-type: inline-size; }
+  svg { position: relative; display: block; width: 100%; }
+  figcaption { max-width: 34rem; margin-top: 1.25rem; font-weight: 500; }
+</style>

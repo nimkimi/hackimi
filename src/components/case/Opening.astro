@@ -1,0 +1,12 @@
+---
+/** The drawing a case study opens with, large and on the line. It plays by itself, without a script. */
+---
+
+<div class="on-line" data-play style="--start: .25s">
+  <svg viewBox="0 -215 660 430" preserveAspectRatio="xMinYMid" aria-hidden="true"><slot /></svg>
+</div>
+
+<style>
+  div { --h: clamp(13rem, 32vw, 38rem); --mid: calc(var(--h) / 2); margin: clamp(1.5rem, 4vw, 4rem) var(--gut) 0; }
+  svg { position: relative; display: block; width: 100%; height: var(--h); }
+</style>

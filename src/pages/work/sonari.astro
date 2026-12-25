@@ -1,0 +1,78 @@
+---
+import Figure from '../../components/case/Figure.astro'
+import Steps from '../../components/case/Steps.astro'
+import Story from '../../components/case/Story.astro'
+import SonariQueue from '../../components/SonariQueue.astro'
+import Wave from '../../drawings/Wave.astro'
+import Case from '../../layouts/Case.astro'
+import { waveform } from '../../lib/waveform'
+import { project } from '../../lib/work'
+
+const { story } = project('sonari').data
+
+const sentence = 'Every session is read aloud in order.'
+const wave = waveform(sentence)
+// Each word stands under its own sound, and lights up when the reading gets there.
+const words = sentence.split(' ').map((word, i, all) => ({ word, before: all.slice(0, i).join(' ').length }))
+const sessions = [
+  { says: 'All tests pass now', y: -95 },
+  { says: 'The build is done', y: 0 },
+  { says: 'A question waits', y: 95 },
+]
+---
+
+<Case slug="sonari" night>
+  <div slot="opening" class="reading on-line" style={`--letters: ${sentence.length}`}>
+    <svg viewBox={`0 0 ${wave.width} 200`} preserveAspectRatio="none" aria-hidden="true">
+      <path class="unread" d={wave.path} /><path class="read" d={wave.path} />
+    </svg>
+    <p>{words.map(({ word, before }) => <span style={`--before: ${before}; flex-grow: ${word.length}`}>{word}{' '}</span>)}</p>
+  </div>
+
+  <Story {...story.context} />
+  <Story {...story.role}><SonariQueue /></Story>
+  <Story {...story.problem}>
+    <Steps>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><Wave says="listening" x={4} width={190} reach={34} /><path class="key" d="M50-38C70-66 130-66 148-42M150-60v20h-20" /></svg>Skip</li>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><Wave says="is slow so" x={4} width={190} reach={34} /><path class="key" d="M150-38C130-66 70-66 52-42M50-60v20h20" /></svg>Repeat</li>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><g class="dim"><Wave says="this" x={4} width={70} reach={34} /></g><Wave says="that" x={124} width={70} reach={34} /><path class="key" d="M40-38C60-66 136-66 156-42M158-60v20h-20" /></svg>Jump between sessions</li>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><path class="tone" d="M6-17V17M26-36V36" /><Wave says="question" x={48} width={146} reach={34} /></svg>Read the waiting question</li>
+    </Steps>
+  </Story>
+  <Story {...story.approach}>
+    <Figure height={260} caption="Several sessions can talk at once. What you hear is one voice, and it never overlaps.">
+      <path class="lane" d="M-400-95H210C300-95 270 0 350 0M-400 95H210C300 95 270 0 350 0" />
+      {
+        sessions.map(({ says, y }, i) => (
+          <>
+            <g class="dim"><Wave {says} x={i * 22} {y} width={150} reach={34} /></g>
+            <Wave {says} x={362 + i * 122} width={106} reach={62} />
+          </>
+        ))
+      }
+    </Figure>
+  </Story>
+  <Story {...story.result} />
+</Case>
+
+<style>
+  .reading {
+    --h: clamp(9rem, 27vw, 32rem); --mid: calc(var(--h) / 2); --speed: 70ms;
+    margin: clamp(1rem, 3vw, 3rem) var(--gut) 0;
+  }
+  .reading svg { display: block; width: 100%; height: var(--h); }
+  .reading path { stroke-width: clamp(2px, .5vw, 9px); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .unread, .dim :global(path) { stroke: #7d3222; }
+  .read { stroke: var(--red); animation: read calc(var(--letters) * var(--speed)) .4s linear backwards; }
+  .reading p {
+    display: flex; font-size: calc((100vw - 2 * var(--gut)) / var(--letters) * 1.62); font-weight: 500;
+    line-height: 1.3; letter-spacing: -.02em; white-space: nowrap;
+  }
+  .reading span { flex-basis: 0; animation: light .3s calc(.4s + var(--before) * var(--speed)) backwards; }
+  @keyframes read { from { clip-path: inset(-10% 105% -10% -5%); } to { clip-path: inset(-10% -5%); } }
+  @keyframes light { from { color: #7f8794; } }
+
+  .key, .tone, .lane { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .tone { stroke-width: 12; stroke-linecap: butt; }
+  .lane { stroke-width: var(--wire); vector-effect: non-scaling-stroke; }
+</style>

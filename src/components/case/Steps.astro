@@ -1,0 +1,30 @@
+---
+/**
+ * A few small drawings in a row on the line, each with its name under it.
+ * Fill it with four of <li><svg viewBox="0 -60 200 120">…</svg>Name</li>.
+ */
+---
+
+<ul class="on-line"><slot /></ul>
+
+<style>
+  ul { --gap: clamp(1.5rem, 4vw, 5rem); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--gap); }
+  ul::before { display: none; }
+  ul :global(li) { position: relative; font-size: clamp(1.125rem, 1.5vw, 1.625rem); line-height: 1.25; font-weight: 500; }
+  ul :global(li::before) {
+    content: ""; position: absolute; left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px);
+    top: calc(var(--mid) - var(--wire) / 2); height: var(--wire); background: var(--ink);
+  }
+  ul :global(li:first-child::before) { left: calc(var(--gut) * -1); }
+  ul :global(li:last-child::before) { right: calc(var(--gut) * -1); }
+  ul :global(svg) { position: relative; display: block; width: 100%; margin-bottom: 1rem; }
+  /* Four across: the line runs through the middle of drawings that are 200 by 120. */
+  ul { --mid: calc((100vw - 2 * var(--gut) - 3 * var(--gap)) / 4 * .3); }
+  @media (max-width: 900px) {
+    /* One under the other, with the name where the line ends. */
+    ul { --mid: 3rem; grid-auto-flow: row; gap: 1.5rem; }
+    ul :global(li) { display: grid; grid-template-columns: 10rem 1fr; gap: 1.25rem; align-items: center; }
+    ul :global(li:nth-child(n)::before) { left: calc(var(--gut) * -1); right: auto; width: calc(var(--gut) + 10rem); }
+    ul :global(svg) { margin: 0; }
+  }
+</style>

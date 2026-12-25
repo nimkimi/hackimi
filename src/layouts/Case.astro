@@ -1,0 +1,69 @@
+---
+/**
+ * The frame every case study shares: its name, what it is, the facts, and the way on to the next one.
+ * The page itself brings the drawing (slot "opening") and lays out the story (default slot).
+ */
+import { breadcrumbData } from '../lib/structured-data'
+import { project, projects } from '../lib/work'
+import Page from './Page.astro'
+
+interface Props {
+  slug: string
+  night?: boolean
+}
+const { slug, night } = Astro.props
+const { title, fullTitle = title, summary, role, year, stack, github, inProgress } = project(slug).data
+const next = projects[(projects.indexOf(project(slug)) + 1) % projects.length]
+---
+
+<Page title={fullTitle} description={summary} data={breadcrumbData(fullTitle, slug)} {night}>
+  <article>
+    <header>
+      <h1 style={`view-transition-name: ${slug}`}>{title}</h1>
+      <p class="lead">{summary}</p>
+    </header>
+    <slot name="opening" />
+    <dl>
+      <div><dt>Role</dt><dd>{role}</dd></div>
+      <div><dt>Year</dt><dd>{year}{inProgress && ', in progress'}</dd></div>
+      <div class="stack"><dt>Built with</dt><dd>{stack.join(', ')}</dd></div>
+      {github && <div><dt>Code</dt><dd><a href={github}>{title} on GitHub</a></dd></div>}
+    </dl>
+    <slot />
+  </article>
+  <nav aria-label="More work">
+    <a href={`/work/${next.id}`}>
+      <span>Next project</span>
+      <b style={`view-transition-name: ${next.id}`}>{next.data.title}</b>
+      <span class="says">{next.data.home.lead}</span>
+    </a>
+    <a class="all" href="/work">All work</a>
+  </nav>
+</Page>
+
+<style>
+  article { overflow-x: clip; }
+  header { padding: clamp(2.5rem, 7vh, 6rem) var(--gut) 0; }
+  h1 { font-size: clamp(2.6rem, 8.2vw, 10rem); }
+  .lead { margin-top: clamp(1rem, 2vw, 2rem); max-width: 34em; }
+  dl {
+    display: flex; flex-wrap: wrap; gap: 1.25rem clamp(2rem, 5vw, 6rem);
+    padding: clamp(2rem, 4vw, 4rem) var(--gut) 0;
+  }
+  dt { color: var(--soft); font-size: 1rem; }
+  dd { font-weight: 500; }
+  .stack { flex: 1 1 18rem; max-width: 34rem; }
+  nav {
+    display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem;
+    padding: clamp(5rem, 11vw, 12rem) var(--gut) 0;
+  }
+  nav a:first-child { display: grid; gap: .5rem; text-decoration: none; }
+  nav span { color: var(--soft); }
+  nav b {
+    font: 600 clamp(2.25rem, 4.6vw, 5.25rem)/1.03 Headline, sans-serif; letter-spacing: -.035em;
+    text-decoration: underline transparent 3px; text-underline-offset: .14em; transition: text-decoration-color .15s;
+  }
+  nav a:is(:hover, :focus-visible) b { text-decoration-color: currentColor; }
+  .says { max-width: 30em; }
+  .all { font-weight: 500; padding: .4rem 0; }
+</style>

@@ -1,0 +1,22 @@
+---
+/**
+ * Mona Sans, cut to English and Norwegian letters: one file for headlines, one for text.
+ *
+ * Both are written into the page, so the type is right in the first frame and nothing moves later.
+ * The preload is what makes Chrome unpack them before it paints. Each font is therefore in the HTML twice,
+ * which costs nothing on the way to the visitor: compression removes the copy.
+ */
+import headline from '../fonts/headline.woff2?inline'
+import text from '../fonts/text.woff2?inline'
+
+const fonts = [
+  { family: 'Headline', weight: '600', url: headline },
+  { family: 'Text', weight: '400 600', url: text },
+]
+const css = fonts
+  .map(({ family, weight, url }) => `@font-face{font-family:${family};font-weight:${weight};src:url(${url})}`)
+  .join('')
+---
+
+{fonts.map(({ url }) => <link rel="preload" as="font" type="font/woff2" href={url} crossorigin />)}
+<style is:inline set:html={css} />

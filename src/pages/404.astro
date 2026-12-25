@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro'
+---
+
+<Page title="Not found" description="This page doesn’t exist.">
+  <div class="page">
+    <h1>This page doesn’t exist.</h1>
+    <p class="lead">The link is stale, or the address is off. Everything that does exist is a step away.</p>
+    <p class="links"><a class="button" href="/">Back home</a><a href="/work">All work</a></p>
+  </div>
+  <svg viewBox="0 -60 720 120" aria-hidden="true">
+    <path d="M-2000 0H430C520 0 470-46 520-38S500 36 548 30s14-52 48-42" /><circle cx="622" cy="-2" r="6" />
+  </svg>
+</Page>
+
+<style>
+  .page { padding: clamp(2.5rem, 9vh, 7rem) var(--gut) 0; }
+  .lead { margin: 1.25rem 0 2rem; }
+  /* The line loses its way. */
+  svg { display: block; width: 100%; margin-top: clamp(1rem, 4vw, 4rem); }
+  path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  circle { fill: var(--ink); }
+</style>

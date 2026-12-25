@@ -1,0 +1,34 @@
+---
+/** One line of the CV: when, where and what. */
+import type { Period } from '../../content/about'
+
+interface Props {
+  title: string
+  at: string
+  place: string
+  period: Period
+  /** After the dates, such as "part-time". */
+  extra?: string
+}
+const { title, at, place, period, extra } = Astro.props
+const month = (date: string) => new Date(`${date}-01`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+---
+
+<li>
+  <h3>{title}<span>{at}</span></h3>
+  <div><slot /></div>
+  <p class="soft">
+    <time datetime={period.from}>{month(period.from)}</time> to {period.to ? <time datetime={period.to}>{month(period.to)}</time> : 'now'}{extra && `, ${extra}`}<br />{place}
+  </p>
+</li>
+
+<style>
+  li {
+    display: grid; grid-template-columns: 4fr 5fr 2.500fr; gap: .5rem clamp(1.5rem, 4vw, 5rem);
+    padding: 1.75rem 0; border-top: 1px solid var(--hair); break-inside: avoid;
+  }
+  span { display: block; font-weight: 400; }
+  div { display: grid; gap: .75rem; align-content: start; }
+  @media (max-width: 900px) { li { grid-template-columns: 1fr; } }
+  @media print { li { grid-template-columns: 4fr 6fr 2.500fr; padding: .6rem 0; } div { gap: .3rem; } }
+</style>

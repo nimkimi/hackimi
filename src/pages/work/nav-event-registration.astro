@@ -1,0 +1,65 @@
+---
+import Figure from '../../components/case/Figure.astro'
+import Opening from '../../components/case/Opening.astro'
+import Story from '../../components/case/Story.astro'
+import Threads from '../../drawings/Threads.astro'
+import Case from '../../layouts/Case.astro'
+import { project } from '../../lib/work'
+
+const { story } = project('nav-event-registration').data
+const seats = Array.from({ length: 14 }, (_, i) => 19 + i * 50)
+---
+
+<Case slug="nav-event-registration">
+  <Opening slot="opening">
+    <Threads x={0} to={470} spread={180} size={1.5} />
+    <path class="onward" d="M540 0H3000" />
+    <g class="done"><circle cx="540" r="88" /><path d="M502 2l26 27 50-56" /></g>
+  </Opening>
+
+  <Story {...story.context} />
+  <Story {...story.role} />
+  <Story {...story.problem}>
+    <Figure height={76} caption="An event, its registrations and its capacity: the data model on one line.">
+      {seats.map((x, i) => <circle class:list={['seat', { taken: i < 9 }]} cx={x} r="17" />)}
+      <path class="full" d="M714-38V38" />
+    </Figure>
+  </Story>
+  <Story {...story.approach}>
+    <div class="fork">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50C60 50 40 18 100 18M0 50C60 50 40 82 100 82" />
+      </svg>
+      <p><b>Attending</b> Register for an event</p>
+      <p><b>Organising</b> Administer an event</p>
+    </div>
+  </Story>
+  <Story {...story.result} />
+</Case>
+
+<style>
+  .onward { stroke: var(--green); stroke-width: 8; }
+  .done { fill: var(--green); }
+  .done path { fill: none; stroke: #fff; stroke-width: 15; }
+  [data-play] .done { animation: land .7s calc(var(--start) + .7s) var(--settle) backwards; }
+  [data-play] .onward { animation: run .8s calc(var(--start) + .9s) var(--ease-out) backwards; }
+  @keyframes land { from { transform: scale(.72); } }
+  @keyframes run { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0); } }
+
+  .seat { fill: var(--paper); stroke: var(--ink); stroke-width: var(--wire); vector-effect: non-scaling-stroke; }
+  .taken { fill: var(--green); stroke: none; }
+  .full { stroke: var(--ink); stroke-width: 9; }
+
+  /* One line in, two lines out: the height of each path is the same percentage in the drawing and in the grid. */
+  .fork {
+    --h: clamp(13rem, 22vw, 26rem); position: relative; height: var(--h); margin-left: calc(var(--gut) * -1); padding-left: 38%;
+  }
+  .fork svg { position: absolute; left: 0; top: 0; width: 34%; height: 100%; }
+  .fork path { fill: none; stroke: var(--ink); stroke-width: var(--wire); vector-effect: non-scaling-stroke; }
+  .fork p {
+    position: absolute; top: 18%; right: 0; left: 34%; padding: .75rem 0 0 1.5rem; border-top: 8px solid var(--green);
+    margin: -4px calc(var(--gut) * -1) 0 0; font-size: clamp(1.2rem, 1.8vw, 2rem); font-weight: 500; line-height: 1.25;
+  }
+  .fork p:last-child { top: 82%; }
+  .fork b { display: block; font-size: 1.125rem; font-weight: 400; color: var(--soft); }
+</style>

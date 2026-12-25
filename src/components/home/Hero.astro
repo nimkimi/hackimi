@@ -1,0 +1,40 @@
+---
+import { availability } from '../../content/availability'
+import { facts, headline } from '../../content/home'
+import { site } from '../../content/site'
+import Stations from './Stations.astro'
+---
+
+<section class="hero">
+  <h1>{headline}</h1>
+  <div class="facts">
+    <p>{facts} <strong>{availability.short}</strong></p>
+    <p class="links">
+      <a class="button" href={`mailto:${site.email}`}>Email me</a>
+      <a class="button quiet" href="/about">CV</a>
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href={site.github}>GitHub</a>
+    </p>
+  </div>
+  <Stations />
+</section>
+
+<style>
+  .hero {
+    display: grid; grid-template-rows: auto auto 1fr; min-height: calc(100svh - 3.8rem);
+    padding-top: clamp(1rem, 2.5vh, 2.5rem);
+  }
+  h1 { padding: 0 var(--gut); max-width: 19em; }
+  .facts {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 3rem;
+    padding: clamp(1.25rem, 3.2vh, 2.5rem) var(--gut) 0; font-size: clamp(1.125rem, 1.4vw, 1.5rem); line-height: 1.4;
+  }
+  .facts > p:first-child { max-width: 38em; flex: 1 1 24rem; }
+  .links { font-size: 1.125rem; }
+  strong { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 600px) {
+    .facts { padding-top: 1rem; font-size: 1.0625rem; gap: .9rem; }
+    .links { gap: .4rem .8rem; font-size: 1rem; }
+    .links .button { padding-inline: 1rem; margin: 0; }
+  }
+</style>
