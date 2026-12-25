@@ -3,31 +3,49 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const wait = (ms) => new Promise((r) => setTimeout(r, still.matches ? 0 : ms))
 
-/* Each part performs once when it comes into view, unless the visitor got there first.
+/* Each part performs once when it comes into view, unless the visitor got there first,
+   and again when a station in the first view leads to it.
    Its text becomes a live region only when the visitor uses it. */
+const performOnArrival = new Map()
 const part = (el, demo) => {
   const used = () => { el.used = true; $('[data-live]', el)?.setAttribute('role', 'status') }
   el.addEventListener('pointerdown', used)
   el.addEventListener('keydown', used)
-  new IntersectionObserver(([e], io) => {
+  const onArrival = () => new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting) return
     io.disconnect()
     if (!el.used && !still.matches) demo()
   }, { rootMargin: '0px 0px -30% 0px', threshold: .35 }).observe(el)
+  performOnArrival.set(el.closest('[id]').id, onArrival)
+  onArrival()
   return el
 }
 
-/* First view: pointing at a station runs it again. */
-$$('.four a').forEach((a) => a.addEventListener('pointerenter', (e) => {
-  if (e.pointerType !== 'mouse' || still.matches) return
+/* An envelope for every strand, so that the post runs exactly where the strand is drawn. */
+$$('.strands path').forEach((strand) => {
+  const letter = document.createElementNS('http://www.w3.org/2000/svg', 'use')
+  letter.setAttribute('href', '#letter')
+  letter.classList.add('letter')
+  letter.style.offsetPath = `path("${strand.getAttribute('d')}")`
+  strand.parentNode.after(letter)
+})
+
+/* First view: pointing at a station, or tabbing to it, runs it again.
+   Its animations are kept from the start, because the browser stops listing them once they have finished. */
+$$('.four a').forEach((a) => {
   const runs = a.getAnimations({ subtree: true }).filter((n) => n.animationName)
-  if (runs.some((n) => n.playState === 'running')) return
   const first = Math.min(...runs.map((n) => n.effect.getTiming().delay))
-  runs.forEach((n) => { n.currentTime = first; n.play() })
-}))
+  const rerun = () => {
+    if (runs.some((n) => n.playState === 'running')) return
+    runs.forEach((n) => { n.currentTime = first; n.play() })
+  }
+  a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rerun() })
+  a.addEventListener('focus', () => { if (a.matches(':focus-visible')) rerun() })
+  a.addEventListener('click', () => performOnArrival.get(a.hash.slice(1))())
+})
 
 /* The parts that only need to be seen: their motion is in the stylesheet. */
-;['.flow', '#syncward', '#dovetail'].forEach((s) => { const el = part($(s), () => el.classList.add('play')) })
+;['.flow', '#syncward', '#dovetail'].forEach((s) => { const el = part($(s), () => { el.classList.remove('play'); el.offsetWidth; el.classList.add('play') }) })
 
 /* Sonari: one queue, one voice, and a sound when a decision is yours. */
 {
@@ -104,3 +122,10 @@ $$('.four a').forEach((a) => a.addEventListener('pointerenter', (e) => {
   }
   km.addEventListener('input', () => { el.used = true; show(+km.value); say() })
 }
+
+/* Contact: the address, ready to paste. */
+$('[data-copy]').addEventListener('click', async ({ currentTarget: button }) => {
+  await navigator.clipboard.writeText(button.previousElementSibling.textContent)
+  button.textContent = 'Copied'
+  setTimeout(() => { button.textContent = 'Copy address' }, 2500)
+})

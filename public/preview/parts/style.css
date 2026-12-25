@@ -17,7 +17,7 @@ html { scroll-behavior: smooth; scroll-padding: 4.5rem 0 1rem; -webkit-text-size
 body { margin: 0; color: var(--ink); font: 400 clamp(1.125rem, 1.05vw, 1.375rem)/1.55 Hackimi, MonaText, sans-serif; overflow-x: clip }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0 }
 ul, ol { list-style: none }
-h1, h2, .mailto { font-family: Hackimi, MonaWide, sans-serif; font-weight: 600; font-stretch: 125%; letter-spacing: -.035em; line-height: 1.03; text-wrap: balance }
+h1, h2 { font-family: Hackimi, MonaWide, sans-serif; font-weight: 600; font-stretch: 125%; letter-spacing: -.035em; line-height: 1.03; text-wrap: balance }
 h2 { font-size: clamp(2.25rem, 4.6vw, 5.25rem) }
 p { text-wrap: pretty }
 a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px }
@@ -51,18 +51,24 @@ h1 { padding: 0 var(--gut); font-size: clamp(2.3rem, 5.05vw, 7rem); max-width: 1
 .four { --h: clamp(9.5rem, 100svh - 32rem, 25vw); display: grid; grid-template-columns: repeat(4, 1fr); align-content: end; column-gap: clamp(.75rem, 1.6vw, 2rem); overflow-x: clip; padding: 1rem var(--gut) clamp(1.5rem, 4vh, 3rem); scroll-margin-top: 4rem }
 .four li { position: relative }
 .four a { position: relative; display: block; text-decoration: none; height: 100% }
-.four svg { display: block; width: 100%; height: var(--h); overflow: visible }
+.four a > svg { display: block; width: 100%; height: var(--h); overflow: visible }
 .four li:first-child::before, .pair li:first-child::before { content: ''; position: absolute; left: calc(var(--gut) * -1); width: 100vw; top: calc(var(--h) / 2 - var(--wire) / 2); height: var(--wire); background: var(--ink) }
 .four b { display: block; font-size: clamp(1.375rem, 1.9vw, 2.25rem); font-weight: 600; font-stretch: 125%; line-height: 1.1; letter-spacing: -.03em; margin: .9rem 0 .5rem; text-decoration: underline transparent 2px; text-underline-offset: .2em; transition: text-decoration-color .15s }
-.four a:hover b { text-decoration-color: currentColor }
+/* The arrow says that a station leads further down this page. */
+.four b::after { content: ''; display: inline-block; width: .62em; height: .74em; margin-left: .4em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15.5 18.5' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M7.750 0v16.500M1 9.750l6.750 6.750 6.750-6.750'/%3E%3C/svg%3E") center / contain no-repeat; transition: translate .25s var(--out) }
+.four a:is(:hover, :focus-visible) b { text-decoration-color: currentColor }
+.four a:is(:hover, :focus-visible) b::after { translate: 0 .22em }
+.tall { padding-top: clamp(1rem, 2.5vh, 2.5rem) }
+.tall .four { --h: clamp(10rem, 100svh - 32rem, 28vw); padding-top: 1.25rem }
 .four span { display: block; padding-right: .5rem; line-height: 1.4; max-width: 19em }
 svg path, svg circle { transform-box: fill-box; transform-origin: center }
 .cut, .dash { fill: none; stroke: var(--paper); stroke-width: 8 }
 .dash { stroke: #7d8593; stroke-width: 3; stroke-dasharray: 3 7 }
 .bars { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round }
 .bars .next { stroke: #f9b5a5 }
-.strands { fill: none; stroke: var(--ink); stroke-width: 3 }
-.papers { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round }
+.strands, .wire, .fan-tall { fill: none; stroke: var(--ink); stroke-width: 3 }
+.papers, .letter { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round }
+.letter { offset-rotate: 0deg; opacity: 0 }
 .done circle { fill: var(--green) } .done path { fill: none; stroke: #fff; stroke-width: 9 }
 .blocks { fill: var(--ink) } .blocks .bad { fill: var(--red) } .blocks .key { fill: #fff }
 svg .gate { fill: var(--ink); transform-origin: bottom } svg .gate.t { transform-origin: top }
@@ -103,16 +109,17 @@ svg .gate { fill: var(--ink); transform-origin: bottom } svg .gate.t { transform
 .queue .wait span { color: #8d95a3 } .queue .wait .full { clip-path: inset(-10% 105% -10% -5%) }
 
 /* NAV: scattered threads become one line */
-.flow { --x: 34vw; --mid: clamp(5rem, 8.5vw, 10rem) }
+.flow { --x: 34vw; --mid: 8.5vw }
 .flow::before { content: ''; position: absolute; left: var(--x); right: 0; top: calc(var(--mid) - 4px); height: 8px; background: var(--green); transform-origin: left }
 .fan { position: absolute; left: 0; top: 0; width: var(--x); height: calc(var(--mid) * 2); overflow: visible }
-.fan path { fill: none; stroke: var(--ink); stroke-width: var(--wire); vector-effect: non-scaling-stroke }
-.fan .tall { display: none }
+.fan-tall { display: none }
+.fan-tall path { vector-effect: non-scaling-stroke }
 .before { position: absolute; left: var(--gut); top: calc(var(--mid) * 2 + 1rem); max-width: calc(var(--x) - var(--gut) - 1rem) }
 .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-left: calc(var(--x) - var(--gut)); padding-top: calc(var(--mid) - clamp(1.75rem, 3.5vw, 3.5rem) + 2.25rem) }
 .flow li { position: relative }
 .flow li::before { content: ''; position: absolute; left: 0; top: calc(-2.25rem - 14px); width: 28px; height: 28px; border-radius: 50%; background: var(--paper); border: 8px solid var(--green) }
-.flow li:last-child::before { background: var(--green) }
+/* It ends in the same tick as in the first view. */
+.flow li:last-child::before { left: -14px; top: calc(-2.25rem - 28px); width: 56px; height: 56px; border: 0; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-52 -52 104 104' fill='none' stroke='%23fff' stroke-width='9'%3E%3Cpath d='M-23 1l16 17 31-34'/%3E%3C/svg%3E") }
 .flow b { display: block; font-weight: 400; color: var(--soft) }
 .flow span { display: block; font-size: clamp(1.2rem, 1.6vw, 1.75rem); line-height: 1.25; font-weight: 500; letter-spacing: -.015em; max-width: 15em }
 
@@ -155,17 +162,20 @@ input[type=range]:focus-visible::-moz-range-thumb { outline: 3px solid var(--ink
 .xp li { display: grid; grid-template-columns: 4fr 5fr 2fr; gap: .25rem clamp(1.5rem, 4vw, 5rem); padding: 1.5rem 0; border-top: 1px solid var(--hair) }
 h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 1.25; letter-spacing: -.015em }
 .when { color: var(--soft) }
-.end-c { padding: clamp(4rem, 8vw, 8.5rem) var(--gut) clamp(2rem, 4vw, 4rem) }
-.end-c .lead { margin-top: 1rem }
-.mailto { font-size: calc((100vw - 2 * var(--gut)) * .104); line-height: 1; margin: clamp(2rem, 5vw, 5rem) calc(var(--gut) * -1) 1.5rem; padding: 0 var(--gut) .22em; border-bottom: var(--wire) solid var(--ink) }
-.mailto a { display: block; width: fit-content; overflow-wrap: anywhere; margin-left: -.04em; text-decoration: underline transparent .05em; text-underline-offset: .16em; transition: text-decoration-color .15s }
-.mailto a:hover { text-decoration-color: currentColor }
+.end-c { padding: clamp(6rem, 13vw, 14rem) var(--gut) clamp(3rem, 6vw, 6rem) }
+.end-c h2 { font-size: clamp(2rem, 3.4vw, 3.75rem) }
+.end-c .lead { margin-top: .75rem }
+.write { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin: clamp(2.5rem, 4vw, 4rem) 0 clamp(3rem, 6vw, 6rem); font-size: clamp(1.3rem, 1.9vw, 2.125rem); font-weight: 500; letter-spacing: -.012em }
+/* The line leaves the page here, still going. */
+.write::after { content: ''; flex: 1; height: var(--wire); margin-right: calc(var(--gut) * -1); background: var(--ink) }
+.write .b { min-width: 9.5rem; justify-content: center; font-size: 1.125rem; letter-spacing: 0 }
 
 /* The first view performs once, station by station. Pointing at one runs it again. */
 .js .bars path { animation: speak 1s .15s var(--out) backwards }
 .js .bars path + path { animation-delay: .35s }
 .js .bars path + .next { animation-delay: .55s }
-.js .strands { animation: draw .7s .65s var(--out) backwards }
+.js .four .strands { animation: draw .7s .65s var(--out) backwards }
+.js .four .letter { animation: post .8s .75s cubic-bezier(.5, 0, .6, 1) }
 .js .done { animation: found .5s 1.1s var(--set) backwards; transform-box: fill-box; transform-origin: center }
 .js .four .ring { animation: sweep 1s 1.15s var(--out) backwards }
 .js .hit { animation: found .5s 1.55s var(--set) backwards }
@@ -174,6 +184,7 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
 @keyframes speak { from { transform: scaleY(.08) } }
 @keyframes draw { from { clip-path: inset(-5% 100% -5% 0) } to { clip-path: inset(-5% 0) } }
 @keyframes push { 0% { transform: translateX(-20px); animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 38% { transform: translateX(6px); animation-timing-function: var(--out) } 60%, to { transform: none } }
+@keyframes post { from { offset-distance: 0%; opacity: 1 } 85% { opacity: 1 } to { offset-distance: 100%; opacity: 0 } }
 @keyframes shut { from { transform: scaleY(.15) } }
 @keyframes sweep { from { transform: scale(.12) } }
 @keyframes found { from { transform: scale(.4) } }
@@ -182,7 +193,8 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
 .play .blocks { animation-delay: .1s } .play .gate { animation-delay: .52s }
 .play .over { animation: join 2.2s both }
 .play .cue { animation: raise .5s .5s var(--out) backwards }
-.play .fan { animation: draw .9s var(--out) backwards }
+.play .strands, .play .fan-tall { animation: draw .9s var(--out) backwards }
+.play .letter { animation: post 1s .3s cubic-bezier(.5, 0, .6, 1) }
 .play.flow::before { animation: grow 1.3s .55s var(--out) backwards }
 .play li::before { animation: found .5s .7s var(--set) backwards }
 .play li:nth-child(2)::before { animation-delay: .9s } .play li:nth-child(3)::before { animation-delay: 1.15s }
@@ -199,7 +211,7 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
   .pair { --h: calc((100vw - 2 * var(--gut)) * 260 / 620) }
   .pair li::before { content: ''; position: absolute; left: calc(var(--gut) * -1); width: 100vw; top: calc(var(--h) / 2 - var(--wire) / 2); height: var(--wire); background: var(--ink) }
   .xp li { grid-template-columns: 1fr }
-  .flow { --x: 30vw }
+  .flow { --x: 34vw; --mid: 9vw }
 }
 @media (max-width: 600px) {
   :root { --wire: 2px }
@@ -208,7 +220,8 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
   h1 { font-size: 9.4vw }
   .facts { padding-top: 1rem; font-size: 1.0625rem; gap: .9rem }
   .facts .links { gap: .4rem .8rem } .facts .links a:not(.b) { font-size: 1rem } .facts .b { padding-inline: 1rem } .facts .b + .b { margin: 0 }
-  .four span { font-size: 1rem; line-height: 1.35 }
+  .four b { font-size: 1.2rem } .four span { font-size: 1rem; line-height: 1.35 }
+  .tall .four { --h: 44vw }
   .queue { --h: 6.5rem; flex-direction: column; gap: 1.5rem }
   .queue::before { display: none }
   .queue li::before { content: ''; position: absolute; left: calc(var(--gut) * -1); right: calc(var(--gut) * -1); top: calc(var(--h) / 2 - 1px); height: var(--wire); background: var(--ink) }
@@ -216,11 +229,12 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
   .queue li:first-child svg { width: 55% }
   .flow { --y: 9rem; padding-top: 0; margin-top: 1.5rem }
   .flow::before { left: var(--gut); right: auto; top: var(--y); bottom: 0; width: 6px; height: auto; transform-origin: top }
-  .fan { left: calc(var(--gut) + 3px); top: 2.25rem; width: calc(100% - 2 * var(--gut)); height: calc(var(--y) - 2.25rem) }
-  .fan .wide { display: none } .fan .tall { display: block }
+  .fan { display: none }
+  .fan-tall { display: block; position: absolute; overflow: visible; left: calc(var(--gut) + 3px); top: 2.25rem; width: calc(100% - 2 * var(--gut)); height: calc(var(--y) - 2.25rem) }
   .before { top: 0; max-width: none }
   .flow ol { grid-template-columns: 1fr; gap: 1.5rem; margin: 0; padding: calc(var(--y) + 1rem) 0 .25rem 2.25rem }
   .flow li::before { left: calc(-2.25rem - 8px); top: .1rem; width: 22px; height: 22px; border-width: 6px }
+  .flow li:last-child::before { left: calc(-2.25rem - 15px); top: -.2rem; width: 36px; height: 36px }
   @keyframes draw { from { clip-path: inset(0 -5% 100%) } to { clip-path: inset(0 -5%) } }
   @keyframes grow { from { transform: scaleY(0) } }
   #radar { --u: calc((100vw - 5.5rem) / 440); --ox: 1.75rem }
@@ -235,10 +249,10 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
 @media (forced-colors: active) {
-  :is(.queue, .axis, .flow, .queue li, .four li, .pair li, .home, .flow li)::before, .tone::before, .tone::after { forced-color-adjust: none; background: CanvasText }
+  :is(.queue, .axis, .flow, .queue li, .four li, .pair li, .home, .flow li)::before, .tone::before, .tone::after, .four b::after, .write::after { forced-color-adjust: none; background: CanvasText }
   svg { forced-color-adjust: none }
   #sonari { background: Canvas; color: CanvasText }
-  .bars, .bars .next, .queue .full, .queue .pale, .strands, .fan path, .dash { stroke: CanvasText } .cut { stroke: Canvas }
+  .bars, .bars .next, .queue .full, .queue .pale, .strands, .wire, .fan-tall, .dash { stroke: CanvasText } .cut { stroke: Canvas }
   .blocks, svg .gate, .under, .me, .hit, .done circle { fill: CanvasText } .blocks .key { fill: Canvas } .done path { stroke: Canvas }
   .papers, .far, .over, .blocks .bad, .four .ring { fill: Canvas; stroke: CanvasText; stroke-width: 3; mix-blend-mode: normal }
   .blocks .key { fill: CanvasText }
