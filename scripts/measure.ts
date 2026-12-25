@@ -86,7 +86,9 @@ for (const path of paths) {
   const paint = audit('largest-contentful-paint')
   const shift = audit('cumulative-layout-shift')
   const weight = audit('total-byte-weight')
-  const answer = await tap(base + path)
+  const answers: number[] = []
+  for (let run = 0; run < runs; run++) answers.push(await tap(base + path))
+  const answer = middle(answers)
   if (paint >= limits.speed.largestPaint)
     fail(`the largest paint takes ${paint.toFixed()} ms, the limit is ${limits.speed.largestPaint}`)
   if (shift > limits.speed.layoutShift) fail(`the layout shifts by ${shift}`)
