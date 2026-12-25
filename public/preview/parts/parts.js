@@ -5,9 +5,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, still.matches ? 0 : ms))
 
 /* Each part performs once when it comes into view, unless the visitor got there first,
    and again when a station in the first view leads to it.
+   What has to be in view is the drawing or its label, since the whole part can be taller than a phone.
    Its text becomes a live region only when the visitor uses it. */
 const performOnArrival = new Map()
-const part = (el, demo) => {
+const part = (el, seen, demo) => {
   const used = () => { el.used = true; $('[data-live]', el)?.setAttribute('role', 'status') }
   el.addEventListener('pointerdown', used)
   el.addEventListener('keydown', used)
@@ -15,7 +16,7 @@ const part = (el, demo) => {
     if (!e.isIntersecting) return
     io.disconnect()
     if (!el.used && !still.matches) demo()
-  }, { rootMargin: '0px 0px -30% 0px', threshold: .35 }).observe(el)
+  }, { threshold: .35 }).observe($(seen, el))
   performOnArrival.set(el.closest('[id]').id, onArrival)
   onArrival()
   return el
@@ -45,11 +46,11 @@ $$('.four a').forEach((a) => {
 })
 
 /* The parts that only need to be seen: their motion is in the stylesheet. */
-;['.flow', '#syncward', '#dovetail'].forEach((s) => { const el = part($(s), () => { el.classList.remove('play'); el.offsetWidth; el.classList.add('play') }) })
+;[['.flow', '.before'], ['#syncward', 'svg'], ['#dovetail', 'svg']].forEach(([s, seen]) => { const el = part($(s), seen, () => { el.classList.remove('play'); el.offsetWidth; el.classList.add('play') }) })
 
 /* Sonari: one queue, one voice, and a sound when a decision is yours. */
 {
-  const el = part($('#sonari .stage'), () => read()), sound = $('[data-sound]', el), lines = $$('.queue li', el)
+  const el = part($('#sonari .stage'), '.queue svg', () => read()), sound = $('[data-sound]', el), lines = $$('.queue li', el)
   let run = 0, ctx
   const loud = () => sound.getAttribute('aria-pressed') === 'true'
   const tone = () => {
@@ -98,7 +99,7 @@ $$('.four a').forEach((a) => {
 
 /* Concert Radar: the edge of the circle is how far you would travel. */
 {
-  const el = part($('#radar .stage'), demo), km = $('#km'), cities = $$('li', el), tell = $('.tell', el)
+  const el = part($('#radar .stage'), '.ring', demo), km = $('#km'), cities = $$('li', el), tell = $('.tell', el)
   const names = new Intl.ListFormat('en-GB', { type: 'disjunction' })
   const show = (v) => {
     el.style.setProperty('--km', v)

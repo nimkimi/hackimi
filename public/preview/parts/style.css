@@ -59,7 +59,7 @@ h1 { padding: 0 var(--gut); font-size: clamp(2.3rem, 5.05vw, 7rem); max-width: 1
 .four a:is(:hover, :focus-visible) b { text-decoration-color: currentColor }
 .four a:is(:hover, :focus-visible) b::after { translate: 0 .22em }
 .tall { padding-top: clamp(1rem, 2.5vh, 2.5rem) }
-.tall .four { --h: clamp(10rem, 100svh - 32rem, 28vw); padding-top: 1.25rem }
+.tall .four { --h: clamp(10rem, 100svh - 32rem, 26vw); padding-top: 1.25rem }
 .four span { display: block; padding-right: .5rem; line-height: 1.4; max-width: 19em }
 svg path, svg circle { transform-box: fill-box; transform-origin: center }
 .cut, .dash { fill: none; stroke: var(--paper); stroke-width: 8 }
@@ -125,7 +125,7 @@ svg .gate { fill: var(--ink); transform-origin: bottom } svg .gate.t { transform
 
 /* Concert Radar: the line is the distance from Bergen */
 #radar { --u: calc((85vw - 2 * var(--gut)) / 440); --ox: 9vw; position: relative; isolation: isolate; overflow: clip; padding-bottom: 1px }
-#radar .say { grid-template-columns: 1fr 1fr; min-height: calc(var(--u) * 180 + clamp(13rem, 17vw, 21rem)) }
+#radar .say { grid-template-columns: 1fr 1fr; min-height: calc(var(--u) * 180 + clamp(10rem, 13vw, 16rem)) }
 #radar .txt { max-width: none } #radar .txt p { max-width: 38rem }
 #radar img { display: block; width: 100%; height: auto; border-radius: var(--r); margin-bottom: 1.5rem }
 #radar .stage { padding-top: 0 }
@@ -148,7 +148,8 @@ input[type=range]:focus-visible::-moz-range-thumb { outline: 3px solid var(--ink
 #more { overflow-x: clip }
 #more > h2 { padding: 0 var(--gut) }
 .pair { --gap: 6vw; --h: calc((100vw - 2 * var(--gut) - var(--gap)) / 2 * 260 / 620); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gap); padding: clamp(1.75rem, 3vw, 3rem) var(--gut) 0 }
-.pair li { position: relative; scroll-margin-top: 1.5rem }
+/* A jump lands with the heading above the pair in view. */
+.pair li { position: relative; scroll-margin-top: 8.5rem }
 .pair svg { position: relative; display: block; width: 100%; height: var(--h); overflow: visible }
 .pair h3 { font-size: clamp(1.375rem, 1.9vw, 2.25rem); font-stretch: 125%; letter-spacing: -.03em; margin-top: 1rem }
 .pair h3 ~ p { max-width: 34em; margin-top: .5rem }
@@ -205,7 +206,12 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
 @media (max-width: 1100px) { .axis .few { display: none } }
 @media (max-width: 900px) {
   .say, .pair { grid-template-columns: 1fr }
-  #radar .say { grid-template-columns: 1fr; min-height: 0; padding-bottom: calc(var(--u) * 180 + 1.5rem) }
+  /* The drawing comes before the screenshot, so that a jump lands on it. */
+  #radar { display: grid; grid-template-columns: 100% }
+  #radar :is(.say, .txt) { display: contents }
+  #radar .say > div:first-child, #radar .txt > p { margin: 0 var(--gut) } #radar .txt > p { margin-top: .75rem }
+  #radar .stage { padding-top: calc(var(--u) * 180 + 2rem) }
+  #radar img { order: 1; width: calc(100% - 2 * var(--gut)); margin: 1.5rem var(--gut) 0 }
   .four { --h: clamp(8.5rem, 34vw, 19rem); grid-template-columns: 1fr 1fr; row-gap: 1.5rem }
   .four li:nth-child(3)::before { content: ''; position: absolute; left: calc(var(--gut) * -1); width: 100vw; top: calc(var(--h) / 2 - var(--wire) / 2); height: var(--wire); background: var(--ink) }
   .pair { --h: calc((100vw - 2 * var(--gut)) * 260 / 620) }
@@ -239,6 +245,7 @@ h3 { font-size: clamp(1.2rem, 1.55vw, 1.625rem); font-weight: 600; line-height: 
   @keyframes grow { from { transform: scaleY(0) } }
   #radar { --u: calc((100vw - 5.5rem) / 440); --ox: 1.75rem }
   .axis { font-size: .95rem }
+  .write::after { flex-basis: 100%; margin-top: 1.5rem }
   .cue { --p: calc(var(--h) * 1.215); font-size: .92rem; padding: .3rem .7rem }
 }
 @media (max-width: 350px) { .top a { padding: .25rem 0 } #radar { --u: calc((100vw - 5.9rem) / 440) } .axis { font-size: .85rem } }
