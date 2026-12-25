@@ -27,7 +27,7 @@ const lines = [
   </ol>
   <div class="foot">
     <div class="buttons needs-script">
-      <button type="button" class="button" data-sound aria-pressed="false">Play with sound</button>
+      <button type="button" class="button" data-sound>Play with sound</button>
       <button type="button" class="button quiet" data-again>Read it again</button>
     </div>
     <p class="soft small">Example sessions<span class="needs-script">, read by your browser’s own voice</span>.</p>
@@ -64,6 +64,7 @@ const lines = [
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
     padding-top: clamp(1.5rem, 2.6vw, 2.75rem);
   }
+  .buttons button { min-width: 10.5rem; }
   .buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
   @media (scripting: none) { .buttons { display: none; } }
 

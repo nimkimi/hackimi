@@ -11,9 +11,9 @@ summary: >-
 # The home page tells it shorter.
 home:
   station: >-
-    I led it as a summer intern. NAV runs its internal events on it.
+    NAV’s main platform for internal events. I led it as a summer intern.
   lead: >-
-    NAV runs its internal events on an app I led as a summer intern.
+    NAV’s main platform for internal events. I led it as a summer intern.
   text: >-
     Anyone at NAV had to be able to sign up in seconds, without instructions. I owned the user flows and
     the design, and built both the frontend and the API.

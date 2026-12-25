@@ -1,6 +1,7 @@
 ---
 import Figure from '../../components/case/Figure.astro'
 import Opening from '../../components/case/Opening.astro'
+import Steps from '../../components/case/Steps.astro'
 import Story from '../../components/case/Story.astro'
 import Threads from '../../drawings/Threads.astro'
 import Case from '../../layouts/Case.astro'
@@ -18,7 +19,14 @@ const seats = Array.from({ length: 14 }, (_, i) => 19 + i * 50)
   </Opening>
 
   <Story {...story.context} />
-  <Story {...story.role} />
+  <Story {...story.role}>
+    <Steps>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><path class="sheet" d="M4-44h46v88H4zM76-44h46v88H76zM148-44h46v88h-46z" /><path class="ink" d="M12-32h30M84-32h30M156-32h30M12 26h20v10H12zM84 26h20v10H84z" /><path class="go" d="M163 4l7 8 14-17" /></svg>User flows and design</li>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><path class="sheet" d="M4-50h150V50H4zM4-28h150" /><path class="ink" d="M20-10h70M20 8h100" /><path class="fill" d="M20 22h46v16H20z" /></svg>Next.js frontend</li>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><path class="fill" d="M4-46h64V-22H48V-8H68V8H48V22H68V46H4zM84-46h64V46H84V22H104V8H84V-8h20V-22H84z" /></svg>Kotlin and Ktor API</li>
+      <li><svg viewBox="0 -60 200 120" aria-hidden="true"><path class="sheet" d="M4-36a55 15 0 0 1 110 0V36a55 15 0 0 1-110 0zM4-36a55 15 0 0 0 110 0M4-12a55 15 0 0 0 110 0M4 12a55 15 0 0 0 110 0" /></svg>PostgreSQL</li>
+    </Steps>
+  </Story>
   <Story {...story.problem}>
     <Figure height={76} caption="An event, its registrations and its capacity: the data model on one line.">
       {seats.map((x, i) => <circle class:list={['seat', { taken: i < 9 }]} cx={x} r="17" />)}
@@ -49,6 +57,11 @@ const seats = Array.from({ length: 14 }, (_, i) => 19 + i * 50)
   .seat { fill: var(--paper); stroke: var(--ink); stroke-width: var(--wire); vector-effect: non-scaling-stroke; }
   .taken { fill: var(--green); stroke: none; }
   .full { stroke: var(--ink); stroke-width: 9; }
+
+  .sheet { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+  .ink { fill: none; stroke: var(--ink); stroke-width: 4; }
+  .go { fill: none; stroke: var(--green); stroke-width: 6; }
+  .fill { fill: var(--green); }
 
   /* One line in, two lines out: the height of each path is the same percentage in the drawing and in the grid. */
   .fork {

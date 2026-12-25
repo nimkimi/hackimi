@@ -16,7 +16,8 @@ const work = defineCollection({
     year: z.number(),
     role: z.string(),
     github: z.url().optional(),
-    inProgress: z.boolean().default(false),
+    /** Shown after the year. */
+    status: z.string().optional(),
     stack: z.array(z.string()),
     summary: z.string(),
     home: z.strictObject({

@@ -34,7 +34,7 @@ Motion: a drawing moves while an ancestor has `data-play`. Put the attribute in 
 
 `npm run build` and CI fail when one is broken. The numbers are in `limits.ts`.
 
-- Front page under 100 KB in all, script under 10 KB, styles under 10 KB, at most two font files. No script on pages that need none.
+- What a page, its script and its styles may weigh, and at most two fonts. No script on pages that need none.
 - Lighthouse 100 for performance, best practices and SEO, largest paint under 1 s, no layout shift, and an answer to a tap within 50 ms, on a slow phone.
 - Every page works before any script has run.
 - No file over 200 lines. TypeScript strict, no lint warnings, no packages with known security holes.

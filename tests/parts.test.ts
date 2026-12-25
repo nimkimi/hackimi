@@ -47,6 +47,18 @@ test('Sonari reads the sessions in order, and the one that needs you last', asyn
   assert.deepEqual(errors, [])
 })
 
+test('Sonari speaks every time it is asked to, and can be stopped', async () => {
+  const stop = page.getByRole('button', { name: 'Stop' })
+  for (let time = 0; time < 2; time++) {
+    await page.getByRole('button', { name: 'Play with sound' }).click()
+    await stop.waitFor()
+    assert.ok((await page.locator('sonari-queue li.waiting').count()) > 0)
+    await stop.click()
+    assert.equal(await page.locator('sonari-queue li.waiting').count(), 0)
+  }
+  assert.deepEqual(errors, [])
+})
+
 test('the address can be copied', async () => {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.getByRole('button', { name: 'Copy address' }).click()

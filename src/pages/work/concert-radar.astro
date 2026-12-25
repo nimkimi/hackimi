@@ -1,8 +1,6 @@
 ---
 import { Image } from 'astro:assets'
-import aurora from '../../assets/concert-radar-aurora.jpg'
 import landing from '../../assets/concert-radar-landing.jpg'
-import sigrid from '../../assets/concert-radar-sigrid.jpg'
 import Story from '../../components/case/Story.astro'
 import RadarAxis from '../../components/RadarAxis.astro'
 import Case from '../../layouts/Case.astro'
@@ -16,12 +14,7 @@ const sources = ['Ticketmaster', 'Bandsintown', 'Songkick', 'Billetto']
   <div slot="opening" class="radar"><RadarAxis /></div>
 
   <Story {...story.context} />
-  <Story {...story.role}>
-    <div class="pair">
-      <Image src={sigrid} format="avif" widths={[400, 800, 1280]} sizes="(max-width: 900px) 92vw, 45vw" alt="Concert Radar’s page for a Sigrid concert at USF Verftet" />
-      <Image src={aurora} format="avif" widths={[400, 800, 1280]} sizes="(max-width: 900px) 92vw, 45vw" alt="Concert Radar’s page for an Aurora concert at Bergenhus Festning" />
-    </div>
-  </Story>
+  <Story {...story.role} />
   <Story {...story.problem}>
     <figure>
       <div class="calls" role="img" aria-label="800 dots"></div>
@@ -43,10 +36,8 @@ const sources = ['Ticketmaster', 'Bandsintown', 'Songkick', 'Billetto']
 </Case>
 
 <style>
-  /* Room for the circle, which rises from the line. */
-  .radar { overflow: clip; padding: calc(var(--km-wide) * 180 + 1.5rem) var(--gut) 0; }
+  .radar { padding: calc(var(--circle-room) + 1.5rem) var(--gut) 0; }
   img { display: block; width: 100%; height: auto; border-radius: var(--round); }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); }
 
   .calls {
     --across: 100; aspect-ratio: var(--across) / 8;
@@ -60,11 +51,11 @@ const sources = ['Ticketmaster', 'Bandsintown', 'Songkick', 'Billetto']
   }
   .merge ul { display: grid; grid-auto-rows: 1fr; }
   .merge li { margin: .3em 0; padding: .55em .6em; box-shadow: inset 0 0 0 var(--wire) var(--ink); border-radius: var(--round); }
-  .merge svg { width: 100%; height: 100%; min-height: 0; }
+  /* Exactly as high as the list, so that each line meets its box. */
+  .merge svg { align-self: stretch; width: 100%; height: 0; min-height: 100%; }
   .merge path { fill: none; stroke: var(--ink); stroke-width: var(--wire); vector-effect: non-scaling-stroke; }
   .merge figcaption { padding: 1.6em 1em; border-radius: var(--round); background: var(--pink); color: #fff; }
 
-  @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
     .calls { --across: 50; aspect-ratio: 50 / 16; background-size: 2% 6.250%; }
     .merge { grid-template-columns: 7.5rem 1fr 9.5rem; }

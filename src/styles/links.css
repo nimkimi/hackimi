@@ -24,8 +24,7 @@
     background: none;
     color: var(--ink);
   }
-  .button.quiet:hover,
-  .button[aria-pressed="true"] {
+  .button.quiet:hover {
     background: var(--ink);
     color: var(--paper);
   }
@@ -41,8 +40,9 @@
     font-weight: 500;
     padding: 0.4rem 0;
   }
-  .links .button + .button {
-    margin-left: -1.1rem;
+  /* Two buttons sit closer together than links do. The pull is on the first, so that the second can wrap to the edge. */
+  .links .button:has(+ .button) {
+    margin-right: -1.1rem;
   }
 
   /* For things that do nothing until a script runs. Last, to win over .button. */

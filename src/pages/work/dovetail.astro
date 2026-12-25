@@ -19,16 +19,16 @@ const mark = (reach: number) => (edit: { x: number }) => `M${edit.x.toFixed(1)}-
   <Story {...story.context} />
   <Story {...story.role} />
   <Story {...story.problem}>
-    <Figure height={96} caption="A hundred edits on day one. It spoke on the 71 tall ones, and that is how advice becomes wallpaper.">
+    <Figure height={96} caption="Out of every hundred edits on day one, it spoke on 71. That is how advice becomes wallpaper.">
       <path class="spoke" d={edits.filter((edit) => edit.spoke).map(mark(44)).join('')} />
       <path class="silent" d={edits.filter((edit) => !edit.spoke).map(mark(9)).join('')} />
     </Figure>
   </Story>
   <Story {...story.approach}>
     <ul class="cues on-line">
-      <li><i></i><b>Nothing</b> for a cosmetic change</li>
-      <li><i class="block"></i><b>A full teaching block</b> once in a fresh context</li>
-      <li><i class="one"></i><b>One line</b> when it comes up again</li>
+      <li class="on-line"><i></i><b>Nothing</b> for a cosmetic change</li>
+      <li class="on-line"><i class="block"></i><b>A full teaching block</b> once in a fresh context</li>
+      <li class="on-line"><i class="one"></i><b>One line</b> when it comes up again</li>
     </ul>
   </Story>
   <Story {...story.result}>
@@ -48,9 +48,17 @@ const mark = (reach: number) => (edit: { x: number }) => `M${edit.x.toFixed(1)}-
 
   /* How much is said, as how much is in the way of the line. */
   .cues { --mid: clamp(3.5rem, 8vw, 9rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 4vw, 5rem); }
+  .cues li { --line: none; }
   .cues i { position: relative; display: flex; align-items: center; height: calc(var(--mid) * 2); margin-bottom: 1rem; }
   .cues i::before { content: ""; width: 100%; background: var(--ink); }
   .block::before { height: 100%; }
   .one::before { height: 18%; }
+  @media (max-width: 600px) {
+    .cues { --mid: 2.5rem; --line: none; grid-template-columns: 1fr; }
+    .cues li { --line: ""; display: grid; grid-template-columns: 7rem 1fr; column-gap: 1.25rem; align-content: center; }
+    .cues i { grid-row: 1 / 3; margin: 0; }
+    .cues b { align-self: end; }
+    .cues li::before { width: calc(var(--gut) + 7rem); }
+  }
   .cues b { display: block; font-size: clamp(1.125rem, 1.8vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -.015em; }
 </style>

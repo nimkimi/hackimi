@@ -41,25 +41,33 @@ class SonariQueue extends HTMLElement {
   connectedCallback() {
     speechSynthesis.getVoices() // Chrome starts loading them when first asked, and has none to give until later.
     this.querySelector('[data-again]')!.addEventListener('click', () => this.read())
-    this.sound.addEventListener('click', () => {
-      this.sound.ariaPressed = String(!this.loud)
-      if (this.loud) this.read()
-      else speechSynthesis.cancel()
-    })
+    this.sound.addEventListener('click', () => (this.loud ? this.stop() : this.read(true)))
     onArrival(this, this.querySelector('svg')!, () => this.read())
   }
 
+  /** Whether it is speaking now, which is when the button says Stop. */
   get loud() {
-    return this.sound.ariaPressed === 'true'
+    return this.sound.textContent === 'Stop'
+  }
+  set loud(on: boolean) {
+    this.sound.textContent = on ? 'Stop' : 'Play with sound'
   }
 
-  async read() {
-    const reading = ++this.reading
+  stop() {
+    this.reading++
+    this.loud = false
     speechSynthesis.cancel()
     for (const line of this.lines) {
-      line.classList.add('waiting')
+      line.classList.remove('waiting')
       for (const run of line.getAnimations({ subtree: true })) run.cancel()
     }
+  }
+
+  async read(loud = false) {
+    this.stop()
+    const reading = this.reading
+    this.loud = loud
+    for (const line of this.lines) line.classList.add('waiting')
     for (const line of this.lines) {
       const tone = line.querySelector('i')
       if (tone) {
@@ -83,6 +91,7 @@ class SonariQueue extends HTMLElement {
       await wait(120)
       if (reading !== this.reading) return
     }
+    this.loud = false
   }
 }
 customElements.define('sonari-queue', SonariQueue)

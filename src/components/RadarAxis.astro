@@ -2,6 +2,7 @@
 /** Concert Radar at work: the line is the distance from Bergen, and the circle is how far you would travel. */
 import { citiesWithin, reachSentence } from '../lib/radar'
 
+/** The circle at rest. --circle-room below is the same number. */
 const start = 180
 const cities = [
   { name: 'Voss', km: 65, minor: true },
@@ -44,13 +45,14 @@ const cities = [
 </radar-axis>
 
 <style>
-  /* One kilometre. On the page, since the room for the circle above the line is counted in it. */
-  :global(:root) { --km-wide: calc((85vw - 2 * var(--gut)) / 440); }
+  /* One kilometre, and the height the resting circle needs above the line. On the page, because the layout around this
+     part leaves that room. The circle grows past it behind the words, so a parent needs isolation: isolate. */
+  :global(:root) { --km-wide: calc((85vw - 2 * var(--gut)) / 440); --circle-room: calc(var(--km-wide) * 180); }
   /* --x is Bergen. */
-  radar-axis { --x: calc(9vw - var(--gut)); display: block; isolation: isolate; }
+  radar-axis { --x: calc(9vw - var(--gut)); display: block; }
   .axis { --mid: 0px; height: 6.25rem; }
   .reach {
-    position: absolute; z-index: -1; left: calc(var(--x) - var(--km-wide) * 460); bottom: 100%;
+    position: absolute; z-index: -1; pointer-events: none; left: calc(var(--x) - var(--km-wide) * 460); bottom: 100%;
     width: calc(var(--km-wide) * 920); height: calc(var(--km-wide) * 460); border-radius: 100vw 100vw 0 0;
     background: var(--blush); box-shadow: inset 0 0 0 4px var(--pink);
     transform-origin: bottom; transform: scale(calc(var(--km) / 460));
@@ -88,11 +90,14 @@ const cities = [
   input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ink); }
   input:focus-visible::-moz-range-thumb { outline: 3px solid var(--ink); }
 
-  @media (max-width: 1100px) { .minor { display: none; } }
+  /* Where the names would collide, only the dots of the smaller cities stay. */
+  @media (max-width: 1100px) { .minor, .minor span { color: transparent; } }
   @media (max-width: 600px) {
     :global(:root) { --km-wide: calc((100vw - 5.5rem) / 440); }
     radar-axis { --x: .5rem; }
     .axis { font-size: .95rem; }
+    .home { left: 0; translate: 0; }
+    .home::before { left: calc(var(--x) - 11px); }
   }
 </style>
 

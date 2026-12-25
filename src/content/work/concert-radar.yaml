@@ -44,7 +44,7 @@ story:
   role:
     heading: I designed and built the whole thing
     text: >-
-      I designed and built the whole thing: the Spotify-native visual direction, the dashboard and
+      That means the Spotify-native visual direction, the dashboard and
       concert flows, the data model, the multi-source aggregation backend, and the daily
       notification pipeline. I shipped the MVP one working feature at a time, then followed up with
       a v2 redesign and a dedicated mobile port with a bottom tab bar.

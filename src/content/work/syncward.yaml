@@ -2,7 +2,7 @@ order: 4
 title: syncward
 year: 2026
 role: "Solo: design and engineering"
-inProgress: true
+status: not yet public
 stack: ["TypeScript", "Bun", "Git", "Shell", "bun:test"]
 summary: >-
   Carries your whole Claude Code setup between machines as config-as-code in a git repo you own,
@@ -11,7 +11,7 @@ summary: >-
 # The home page tells it shorter.
 home:
   station: >-
-    Syncs an AI coding setup, and stops any upload with a secret key in it.
+    Syncs an AI coding setup, and stops an upload that seems to hold a secret key.
   lead: >-
     Keeps an AI coding setup the same on every computer.
   text: >-

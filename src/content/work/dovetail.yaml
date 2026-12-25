@@ -11,9 +11,9 @@ summary: >-
 # The home page tells it shorter.
 home:
   lead: >-
-    Gives an AI agent one line of advice just before its code goes in.
+    Gives an AI agent a word of advice just before its code goes in.
   text: >-
-    Gives an AI agent one line of advice just before its code goes in, so a shortcut gets a second
+    Gives an AI agent a word of advice just before its code goes in, so a shortcut gets a second
     thought. It never blocks and never edits.
   meta: >-
     Solo. Python, 115 tests, 2026. The advice shown is an example.
@@ -22,7 +22,7 @@ story:
   context:
     heading: Written rules decay
     text: >-
-      Written rules decay: instructions loaded at session start get buried as the context grows, and
+      Instructions loaded at session start get buried as the context grows, and
       review tools only speak after the code exists. In my own sessions the agent would settle on
       the first solution that worked, not the best-integrated one. dovetail is a Claude Code plugin
       that raises the right concern at the moment code is written: that a guard is about to be

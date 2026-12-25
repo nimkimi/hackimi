@@ -33,8 +33,7 @@ story:
     heading: Sound is the whole interface
     text: >-
       I built it end to end: the app architecture, the sound vocabulary, the hotkey system, and the
-      product decisions about what is worth saying out loud. Sound is the whole interface, so the
-      design work here was picking earcons, verbosity levels, and wording that stays truthful about
+      product decisions about what is worth saying out loud. The design work here was picking earcons, verbosity levels, and wording that stays truthful about
       what the agent is doing.
   problem:
     heading: A silent failure sounds like success

@@ -18,19 +18,17 @@ import { project } from '../lib/work'
   <Hero />
   <div class="night"><Project project={project('sonari')}><SonariQueue /></Project></div>
   <Project project={project('nav-event-registration')}><NavTimeline /></Project>
-  <div class="radar">
-    <Project project={project('concert-radar')}>
-      <Image
-        slot="picture"
-        src={landing}
-        format="avif"
-        widths={[400, 800, 1280]}
-        sizes="(max-width: 900px) 92vw, 44vw"
-        alt="Concert Radar’s landing page: “Never miss a show from an artist you actually listen to.”"
-      />
-      <RadarAxis />
-    </Project>
-  </div>
+  <Project project={project('concert-radar')}>
+    <Image
+      slot="picture"
+      src={landing}
+      format="avif"
+      widths={[400, 800, 1280]}
+      sizes="(max-width: 900px) 92vw, 44vw"
+      alt="Concert Radar’s landing page: “Never miss a show from an artist you actually listen to.”"
+    />
+    <RadarAxis />
+  </Project>
   <Tools />
   <Experience />
   <Ending />
@@ -38,22 +36,6 @@ import { project } from '../lib/work'
 
 <style>
   .night { padding-bottom: clamp(2.5rem, 4.5vw, 5rem); }
-  /* The circle rises from the line into the space beside the words, so the intro leaves room for it. */
-  .radar { overflow: clip; padding-bottom: 1px; }
-  .radar :global(.intro) { grid-template-columns: 1fr 1fr; min-height: calc(var(--km-wide) * 180 + clamp(10rem, 13vw, 16rem)); }
-  .radar :global(.text) { max-width: none; }
-  .radar :global(.text p) { max-width: 38rem; }
-  .radar :global(.part) { padding-top: 0; }
-  .radar :global(img) { display: block; width: 100%; height: auto; border-radius: var(--round); margin-bottom: 1.5rem; }
-  @media (max-width: 900px) {
-    /* The drawing comes before the screenshot, so that a jump lands on it. */
-    .radar :global(section) { display: grid; grid-template-columns: 100%; }
-    .radar :global(:is(.intro, .text)) { display: contents; }
-    .radar :global(.intro > div:first-child), .radar :global(.text > p) { margin: 0 var(--gut); }
-    .radar :global(.text > p) { margin-top: .75rem; }
-    .radar :global(.part) { padding-top: calc(var(--km-wide) * 180 + 2rem); }
-    .radar :global(img) { order: 1; width: calc(100% - 2 * var(--gut)); margin: 1.5rem var(--gut) 0; }
-  }
 </style>
 
 <script>

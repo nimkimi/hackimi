@@ -12,7 +12,7 @@ interface Props {
   night?: boolean
 }
 const { slug, night } = Astro.props
-const { title, fullTitle = title, summary, role, year, stack, github, inProgress } = project(slug).data
+const { title, fullTitle = title, summary, role, year, stack, github, status } = project(slug).data
 const next = projects[(projects.indexOf(project(slug)) + 1) % projects.length]
 ---
 
@@ -25,7 +25,7 @@ const next = projects[(projects.indexOf(project(slug)) + 1) % projects.length]
     <slot name="opening" />
     <dl>
       <div><dt>Role</dt><dd>{role}</dd></div>
-      <div><dt>Year</dt><dd>{year}{inProgress && ', in progress'}</dd></div>
+      <div><dt>Year</dt><dd>{[year, status].filter(Boolean).join(', ')}</dd></div>
       <div class="stack"><dt>Built with</dt><dd>{stack.join(', ')}</dd></div>
       {github && <div><dt>Code</dt><dd><a href={github}>{title} on GitHub</a></dd></div>}
     </dl>
@@ -42,7 +42,7 @@ const next = projects[(projects.indexOf(project(slug)) + 1) % projects.length]
 </Page>
 
 <style>
-  article { overflow-x: clip; }
+  article { overflow-x: clip; isolation: isolate; }
   header { padding: clamp(2.5rem, 7vh, 6rem) var(--gut) 0; }
   h1 { font-size: clamp(2.6rem, 8.2vw, 10rem); }
   .lead { margin-top: clamp(1rem, 2vw, 2rem); max-width: 34em; }

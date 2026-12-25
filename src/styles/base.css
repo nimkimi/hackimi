@@ -159,6 +159,7 @@
     display: none;
   }
   body {
-    font-size: 10.5pt;
+    font-size: 9.5pt;
+    line-height: 1.4;
   }
 }

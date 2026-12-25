@@ -31,12 +31,14 @@ class RadarAxis extends HTMLElement {
     for (const city of this.cities) city.el.classList.toggle('near', city.km <= km)
   }
 
-  /** Reaches out to 260 km and settles back at 180, where the sentence below it is true. */
+  /** Reaches out a little too far, and settles where the page started, so that the sentence below is true. */
   sweep() {
+    const rest = Number(this.input.defaultValue)
+    const peak = rest + 25
     const start = performance.now()
     const step = (now: number) => {
       const t = Math.min((now - start) / 2600, 1)
-      const km = t < 0.6 ? 260 * easeOut(t / 0.6) : 260 - 80 * easeOut((t - 0.6) / 0.4)
+      const km = t < 0.6 ? peak * easeOut(t / 0.6) : peak - (peak - rest) * easeOut((t - 0.6) / 0.4)
       this.input.value = String(km)
       this.show(km)
       if (t < 1) this.frame = requestAnimationFrame(step)
