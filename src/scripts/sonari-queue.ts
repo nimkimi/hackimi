@@ -39,6 +39,7 @@ class SonariQueue extends HTMLElement {
   reading = 0
 
   connectedCallback() {
+    speechSynthesis.getVoices() // Chrome starts loading them when first asked, and has none to give until later.
     this.querySelector('[data-again]')!.addEventListener('click', () => this.read())
     this.sound.addEventListener('click', () => {
       this.sound.ariaPressed = String(!this.loud)

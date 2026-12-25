@@ -22,7 +22,7 @@ const ticks = [2014, 2016, 2018, 2020, 2022, 2024, 2026]
       rows.map(({ name, title, from, to, work }, i) => (
         <li class:list={{ work, going: !to }} style={`--from: ${place(from)}; --to: ${place(to ?? today)}; --start: ${0.2 + i * 0.09}s`}>
           <i />
-          <span class:list={{ before: years(to ?? today) - first > span * 0.7 }}>{name}<b>, {title}</b></span>
+          <span class:list={{ before: years(to ?? today) - first > span * 0.6 }}>{name}<b>, {title}</b></span>
         </li>
       ))
     }

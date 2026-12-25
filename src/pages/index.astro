@@ -12,7 +12,6 @@ import SonariQueue from '../components/SonariQueue.astro'
 import { site } from '../content/site'
 import Page from '../layouts/Page.astro'
 import { project } from '../lib/work'
-
 ---
 
 <Page description={site.description}>
@@ -40,8 +39,8 @@ import { project } from '../lib/work'
 <style>
   .night { padding-bottom: clamp(2.5rem, 4.5vw, 5rem); }
   /* The circle rises from the line into the space beside the words, so the intro leaves room for it. */
-  .radar { --u: calc((85vw - 2 * var(--gut)) / 440); overflow: clip; padding-bottom: 1px; }
-  .radar :global(.intro) { grid-template-columns: 1fr 1fr; min-height: calc(var(--u) * 180 + clamp(10rem, 13vw, 16rem)); }
+  .radar { overflow: clip; padding-bottom: 1px; }
+  .radar :global(.intro) { grid-template-columns: 1fr 1fr; min-height: calc(var(--km-wide) * 180 + clamp(10rem, 13vw, 16rem)); }
   .radar :global(.text) { max-width: none; }
   .radar :global(.text p) { max-width: 38rem; }
   .radar :global(.part) { padding-top: 0; }
@@ -52,10 +51,9 @@ import { project } from '../lib/work'
     .radar :global(:is(.intro, .text)) { display: contents; }
     .radar :global(.intro > div:first-child), .radar :global(.text > p) { margin: 0 var(--gut); }
     .radar :global(.text > p) { margin-top: .75rem; }
-    .radar :global(.part) { padding-top: calc(var(--u) * 180 + 2rem); }
+    .radar :global(.part) { padding-top: calc(var(--km-wide) * 180 + 2rem); }
     .radar :global(img) { order: 1; width: calc(100% - 2 * var(--gut)); margin: 1.5rem var(--gut) 0; }
   }
-  @media (max-width: 600px) { .radar { --u: calc((100vw - 5.5rem) / 440); } }
 </style>
 
 <script>

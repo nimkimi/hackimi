@@ -13,7 +13,7 @@ const lines = [
   <ol class="on-line">
     {
       lines.map(({ session, says, asks, wave }) => (
-        <li class:list={{ asks }} style={`--length: ${says.length}`}>
+        <li class:list={['on-line', { asks }]} style={`--length: ${says.length}`}>
           {asks && <i aria-hidden="true" />}
           <svg viewBox={`0 0 ${wave.width} 200`} preserveAspectRatio="none" aria-hidden="true">
             <path class="unread" d={wave.path} />
@@ -37,7 +37,7 @@ const lines = [
 <style>
   sonari-queue { display: block; }
   ol { --h: clamp(9rem, 19vw, 21rem); --mid: calc(var(--h) / 2); display: flex; gap: clamp(1.5rem, 3.5vw, 4rem); }
-  li { position: relative; flex: var(--length) 0 0; min-width: 0; }
+  li { --line: none; flex: var(--length) 0 0; min-width: 0; }
   svg { display: block; width: 100%; height: var(--h); }
   path { stroke-width: clamp(3px, .48vw, 8px); stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .unread { stroke: #6e2c1f; }
@@ -68,13 +68,8 @@ const lines = [
   @media (scripting: none) { .buttons { display: none; } }
 
   @media (max-width: 600px) {
-    ol { --h: 6.5rem; flex-direction: column; gap: 1.5rem; }
-    ol::before { display: none; }
-    li { flex: none; }
-    li::before {
-      content: ""; position: absolute; left: calc(var(--gut) * -1); width: 100vw;
-      top: calc(var(--mid) - var(--wire) / 2); height: var(--wire); background: var(--ink);
-    }
+    ol { --h: 6.5rem; --line: none; flex-direction: column; gap: 1.5rem; }
+    li { --line: ""; flex: none; }
     svg { position: relative; }
     li:first-child svg { width: 55%; }
   }

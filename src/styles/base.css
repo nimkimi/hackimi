@@ -127,12 +127,13 @@
     font-size: 1rem;
   }
 
-  /* The line, from edge to edge behind an element that sits inside the page gutter. --mid is how far down it runs. */
+  /* The line, from edge to edge behind an element that sits inside the page gutter. --mid is how far down it runs,
+     and --line: none takes it away. */
   .on-line {
     position: relative;
   }
   .on-line::before {
-    content: "";
+    content: var(--line, "");
     position: absolute;
     left: calc(var(--gut) * -1);
     width: 100vw;

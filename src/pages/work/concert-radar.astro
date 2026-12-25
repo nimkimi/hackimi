@@ -44,7 +44,7 @@ const sources = ['Ticketmaster', 'Bandsintown', 'Songkick', 'Billetto']
 
 <style>
   /* Room for the circle, which rises from the line. */
-  .radar { --u: calc((85vw - 2 * var(--gut)) / 440); overflow: clip; padding: calc(var(--u) * 180 + 1.5rem) var(--gut) 0; }
+  .radar { overflow: clip; padding: calc(var(--km-wide) * 180 + 1.5rem) var(--gut) 0; }
   img { display: block; width: 100%; height: auto; border-radius: var(--round); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); }
 
@@ -66,7 +66,6 @@ const sources = ['Ticketmaster', 'Bandsintown', 'Songkick', 'Billetto']
 
   @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
-    .radar { --u: calc((100vw - 5.5rem) / 440); }
     .calls { --across: 50; aspect-ratio: 50 / 16; background-size: 2% 6.250%; }
     .merge { grid-template-columns: 7.5rem 1fr 9.5rem; }
   }
