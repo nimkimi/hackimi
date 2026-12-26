@@ -72,9 +72,6 @@ export default function AboutPage() {
                 {profile.platform}
               </UnderlineLink>
             ))}
-            <UnderlineLink href="/cv.pdf" className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-              CV ↓
-            </UnderlineLink>
           </div>
         </Reveal>
       </header>
