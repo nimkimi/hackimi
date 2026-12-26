@@ -1,0 +1,63 @@
+---
+/** Each project as one small drawing on the line, which runs through the middle of it. --h is how high it is. */
+import Gate from './Gate.astro'
+import Joint from './Joint.astro'
+import Threads from './Threads.astro'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+---
+
+<svg class="emblem" viewBox="0 -215 360 430" preserveAspectRatio="xMinYMid" aria-hidden="true">
+  {
+    slug === 'sonari' && (
+        <g class="voice">
+          <path d="M4 -120V120M12.05 -36V36M20.1 -119V119M44.25 -25V25M52.3 -61V61M60.35 -131V131M68.4 -111V111M92.550 -123V123M100.6 -94V94M108.65 -15V15" />
+          <path d="M124.75 -44V44M132.8 -90V90M140.85 -17V17M165 -13V13M173.05 -198V198M181.1 -51V51M205.25 -13V13M213.3 -77V77M221.35 -107V107M245.5 -84V84M253.55 -87V87M261.6 -13V13" />
+          <path class="next" d="M277.7 -13V13M285.75 -156V156M293.8 -13V13M317.95 -25V25M326 -75V75M334.05 -38V38M342.1 -79V79" />
+        </g>
+    )
+  }
+  {
+    slug === 'nav-event-registration' && (
+      <>
+        <Threads x={4} to={236} spread={184} size={1.25} />
+        <g class="done"><circle cx="272" r="66" /><path d="M243 1l20 21 39-43" /></g>
+      </>
+    )
+  }
+  {
+    slug === 'concert-radar' && (
+      <>
+        <circle class="reach" cx="150" r="158" /><circle class="you" cx="150" r="14" />
+        <circle class="near" cx="246" r="21" /><circle class="far" cx="342" r="16" />
+      </>
+    )
+  }
+  {slug === 'syncward' && <Gate width={44} height={164} gap={7} gate={205} />}
+  {slug === 'dovetail' && <svg y="-98" width="360" height="196" viewBox="0 -169 620 338"><Joint /></svg>}
+</svg>
+
+<style>
+  .emblem { display: block; width: 100%; height: var(--h); }
+  .voice { stroke: var(--red); stroke-width: 5; stroke-linecap: round; }
+  .next { stroke: #f9b5a5; }
+  .done circle { fill: var(--green); }
+  .done path { fill: none; stroke: #fff; stroke-width: 9; }
+  .reach { fill: #ffdbe9; stroke: var(--pink); stroke-width: 3; mix-blend-mode: multiply; }
+  .you { fill: var(--ink); }
+  .near { fill: var(--pink); }
+  .far { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+
+  :global([data-play]) .voice path { animation: speak 1s var(--start, 0s) var(--ease-out) backwards; }
+  :global([data-play]) .voice path + path { animation-delay: calc(var(--start, 0s) + .2s); }
+  :global([data-play]) .voice .next { animation-delay: calc(var(--start, 0s) + .4s); }
+  :global([data-play]) .done { animation: found .5s calc(var(--start, 0s) + .45s) var(--settle) backwards; }
+  :global([data-play]) .reach { animation: sweep 1s var(--start, 0s) var(--ease-out) backwards; }
+  :global([data-play]) .near { animation: found .5s calc(var(--start, 0s) + .4s) var(--settle) backwards; }
+  @keyframes speak { from { transform: scaleY(.08); } }
+  @keyframes sweep { from { transform: scale(.12); } }
+  @keyframes found { from { transform: scale(.4); } }
+</style>

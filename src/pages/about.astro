@@ -1,0 +1,120 @@
+---
+import Period from '../components/about/Period.astro'
+import Timeline from '../components/about/Timeline.astro'
+import { education, experience, interests, languages, skills } from '../content/about'
+import { site } from '../content/site'
+import Page from '../layouts/Page.astro'
+import { profileData } from '../lib/structured-data'
+import { projects } from '../lib/work'
+---
+
+<Page
+  title="About"
+  description="Nima Hakimi, developer and AI engineer with a designer’s eye, building accessible, expressive interfaces. Experience, education, and skills."
+  data={profileData}
+>
+  <header>
+    <p class="paper name">{site.name}</p>
+    <h1>I’m a developer and AI&nbsp;engineer with a designer’s eye.</h1>
+    <p class="lead">
+      I build accessible, expressive interfaces with React, TypeScript, and Kotlin. Engineering comes first. But a feel for
+      typography, motion, and detail is the edge that makes the work land.
+    </p>
+    <p class="now">Currently building platform frontend at NAV, based in Trondheim, Norway.</p>
+    <p class="links screen">
+      <a class="button" href="/contact">Get in touch</a>
+      <button type="button" class="button quiet needs-script" onclick="print()">Print the CV</button>
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href={site.github}>GitHub</a>
+    </p>
+    <p class="paper">{site.email} · {site.url.slice(8)} · {site.linkedin.slice(8)} · {site.github.slice(8)}</p>
+  </header>
+
+  <div class="screen"><Timeline /></div>
+
+  <section>
+    <h2>Experience</h2>
+    <ol>
+      {
+        experience.map((job) => (
+          <Period title={job.title} at={job.company} place={job.place} period={job} extra={job.partTime ? 'part-time' : undefined}>
+            {job.points.map((point) => <p>{point}</p>)}
+            {job.stack && <p class="soft">{job.stack.join(', ')}</p>}
+          </Period>
+        ))
+      }
+    </ol>
+  </section>
+  <section class="paper">
+    <h2>Projects</h2>
+    <ul>
+      {projects.map(({ id, data }) => <li><b>{data.title}</b>, {data.year}. {data.home.lead} <span>hackimi.dev/work/{id}</span></li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>Education</h2>
+    <ol>
+      {education.map((study) => <Period title={study.title} at={study.school} place={study.place} period={study}>{study.note && <p>{study.note}</p>}</Period>)}
+    </ol>
+  </section>
+  <section class="rest">
+    <div><h2>Skills</h2><p>{skills.join(', ')}</p></div>
+    <div>
+      <h2>Languages</h2>
+      <ul>
+        {
+          languages.map(({ name, level }) => (
+            <li>
+              {name}
+              <svg viewBox="0 0 100 20" role="img" aria-label={`${level} of 5`}>
+                {[1, 2, 3, 4, 5].map((step) => <circle cx={step * 20 - 10} cy="10" r="7" class:list={{ full: step <= level }} />)}
+              </svg>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div><h2>Interests</h2><p>{interests.join(', ')}</p></div>
+  </section>
+  <p class="lead end screen">
+    If a role or a project fits, <a href="/contact">send me a message</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</Page>
+
+<style>
+  header { padding: clamp(2.5rem, 7vh, 6rem) var(--gut) 0; }
+  h1 { max-width: 15em; }
+  .lead { max-width: 34em; margin-top: clamp(1.25rem, 2vw, 2rem); }
+  .now { margin-top: .75rem; }
+  .links { margin-top: 1.75rem; }
+  .paper { display: none; }
+  section { padding: clamp(4rem, 8vw, 8.5rem) var(--gut) 0; }
+  ol { margin-top: clamp(1.5rem, 3vw, 3rem); }
+  .rest { display: grid; grid-template-columns: 4fr 5fr 2.500fr; gap: 3rem clamp(1.5rem, 4vw, 5rem); }
+  .rest h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.2vw, 2.5rem); }
+  .rest li { display: flex; align-items: center; justify-content: space-between; max-width: 20rem; }
+  .rest svg { width: 6rem; }
+  circle { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .full { fill: var(--ink); }
+  .end { padding: clamp(4rem, 9vw, 9rem) var(--gut) 0; margin: 0; max-width: 44em; }
+  @media (max-width: 900px) { .rest { grid-template-columns: 1fr; } }
+
+  /* On paper this page is the CV. */
+  @media print {
+    .screen { display: none; }
+    .paper { display: block; margin-top: .75rem; }
+    header, section { padding: 0; }
+    section { margin-top: 1.1rem; }
+    .name { margin: 0 0 .25rem; font: 600 2rem/1.1 Headline, sans-serif; letter-spacing: -.035em; }
+    h1 { max-width: none; font-size: 1.2rem; }
+    ul { display: grid; gap: .3rem; }
+    b { font-weight: 600; }
+    .paper span { color: var(--soft); white-space: nowrap; }
+    .paper + section { break-before: page; }
+    .lead { max-width: none; margin-top: .6rem; font-size: 1rem; }
+    .now { margin-top: .25rem; }
+    h2, .rest h2 { margin-bottom: .4rem; font-size: 1.3rem; break-after: avoid; }
+    ol { margin-top: .5rem; }
+    .rest { grid-template-columns: 4fr 5fr 2.500fr; gap: 1.5rem; }
+  }
+</style>

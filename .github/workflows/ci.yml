@@ -12,14 +12,12 @@ concurrency:
 
 jobs:
   test:
+    # Branch protection on main waits for a check with exactly this name (docs/infra.md).
     name: Lint, types, tests, E2E
-    runs-on: ubuntu-24.04 # Playwright 1.60 cannot install Chromium on ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
-      # Uses the .nvmrc version (Node 24 → npm 11). Node 24's npm fixes the
-      # optional-dependency bug (#4828) that made older npm skip Rolldown's
-      # platform-specific native binary on the Linux runner.
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -28,26 +26,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint
+      - name: Lint and format
         run: npm run lint
 
-      # Prettier is pinned exactly in package.json, so this compares against one
-      # known formatter version. It went unrun for long enough that a caret bump
-      # left 69 files unformatted without anything going red.
-      - name: Format check
-        run: npm run check
+      - name: Types
+        run: npm run types
 
-      - name: Type-check
-        run: npx tsc --noEmit
+      - name: No packages with known security holes
+        run: npm run audit
 
-      - name: Unit / component / integration tests
+      # Also checks the size of every page against limits.ts.
+      - name: Build
+        run: npm run build
+
+      # The runner has Chrome, which the tests and the measurement use.
+      - name: Tests
         run: npm test
 
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
-
-      - name: End-to-end tests
-        run: npm run test:e2e
+      - name: Speed on a slow phone
+        run: npm run measure
 
   deploy:
     name: Deploy to Vercel (production)

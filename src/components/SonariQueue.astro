@@ -1,0 +1,81 @@
+---
+/** Sonari at work: two sessions are read in order, then a sound, and the question that needs you. */
+import { waveform } from '../lib/waveform'
+
+const lines = [
+  { session: 'Session 1', says: 'All tests pass.' },
+  { session: 'Session 2', says: 'The build is done and nothing failed.' },
+  { session: 'Session 1 needs you', says: 'A question is waiting.', asks: true },
+].map((line) => ({ ...line, wave: waveform(line.says) }))
+---
+
+<sonari-queue role="group" aria-label="Sonari, a working example">
+  <ol class="on-line">
+    {
+      lines.map(({ session, says, asks, wave }) => (
+        <li class:list={['on-line', { asks }]} style={`--length: ${says.length}`}>
+          {asks && <i aria-hidden="true" />}
+          <svg viewBox={`0 0 ${wave.width} 200`} preserveAspectRatio="none" aria-hidden="true">
+            <path class="unread" d={wave.path} />
+            <path class="read" d={wave.path} />
+          </svg>
+          <b>{session}</b>
+          <span>{says}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="foot">
+    <div class="buttons needs-script">
+      <button type="button" class="button" data-sound>Play with sound</button>
+      <button type="button" class="button quiet" data-again>Read it again</button>
+    </div>
+    <p class="soft small">Example sessions<span class="needs-script">, read by your browser’s own voice</span>.</p>
+  </div>
+</sonari-queue>
+
+<style>
+  sonari-queue { display: block; }
+  ol { --h: clamp(9rem, 19vw, 21rem); --mid: calc(var(--h) / 2); display: flex; gap: clamp(1.5rem, 3.5vw, 4rem); }
+  li { --line: none; flex: var(--length) 0 0; min-width: 0; }
+  svg { display: block; width: 100%; height: var(--h); }
+  path { stroke-width: clamp(3px, .48vw, 8px); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .unread { stroke: #6e2c1f; }
+  .read { stroke: var(--red); clip-path: inset(-10% 0 -10% -5%); }
+  .waiting .read { clip-path: inset(-10% 105% -10% -5%); }
+  b { display: block; margin-top: .5rem; font-weight: 400; color: var(--soft); }
+  li > span {
+    display: block; font-size: clamp(1.25rem, 1.9vw, 2.125rem); line-height: 1.2; font-weight: 500;
+    letter-spacing: -.015em; transition: color .3s;
+  }
+  .waiting > span { color: #8d95a3; }
+
+  /* The sound that says a decision is yours: a low tone and a high one. */
+  i { position: absolute; left: 0; top: 0; width: 100%; height: var(--h); pointer-events: none; }
+  i::before, i::after {
+    content: ""; position: absolute; width: clamp(12px, 1.7vw, 28px); border-radius: var(--round); background: var(--ink);
+  }
+  i::before { left: 0; top: 31%; height: 38%; }
+  i::after { left: clamp(17px, 2.2vw, 36px); top: 12%; height: 76%; }
+  .asks { flex-grow: calc(var(--length) + 2); }
+  .asks svg { padding-left: clamp(40px, 5vw, 84px); }
+
+  .foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+    padding-top: clamp(1.5rem, 2.6vw, 2.75rem);
+  }
+  .buttons button { min-width: 10.5rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+  @media (scripting: none) { .buttons { display: none; } }
+
+  @media (max-width: 600px) {
+    ol { --h: 6.5rem; --line: none; flex-direction: column; gap: 1.5rem; }
+    li { --line: ""; flex: none; }
+    svg { position: relative; }
+    li:first-child svg { width: 55%; }
+  }
+</style>
+
+<script>
+  import '../scripts/sonari-queue'
+</script>

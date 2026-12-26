@@ -1,0 +1,38 @@
+---
+import { site } from '../content/site'
+
+const pages = [
+  ['/work', 'Work'],
+  ['/about', 'About and CV'],
+  ['/contact', 'Contact'],
+]
+const here = Astro.url.pathname.replace(/\.html$/, '')
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="/">{site.name}</a>
+  <nav aria-label="Main">
+    {pages.map(([href, name]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{name}</a>)}
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between;
+    padding: .35rem var(--gut); background: var(--paper); view-transition-name: header;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 2.4vw, 2.25rem); }
+  header a { padding: .7rem 0; font-weight: 500; white-space: nowrap; text-decoration-color: transparent; }
+  header a:is(:hover, [aria-current]) { text-decoration-color: currentColor; }
+  .skip {
+    position: fixed; left: 0; top: 0; z-index: 9; padding: .9rem 1.2rem;
+    background: var(--ink); color: var(--paper); translate: 0 -120%;
+  }
+  .skip:focus { translate: 0; outline-offset: -8px; outline-color: var(--paper); }
+  @media (max-width: 600px) {
+    header { column-gap: .9rem; font-size: clamp(.85rem, 3.7vw, .95rem); }
+    nav { gap: 0 clamp(.7rem, 3.2vw, 1.1rem); }
+  }
+  @media (max-height: 480px) { header { position: static; } }
+</style>

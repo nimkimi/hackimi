@@ -1,0 +1,65 @@
+---
+/** The first view's line, with four projects as stops on it. Each stop leads to its section further down. */
+import Emblem from '../../drawings/Emblem.astro'
+import { projects } from '../../lib/work'
+
+const stops = projects.filter(({ data }) => data.home.station)
+---
+
+<ul>
+  {
+    stops.map(({ id, data }, i) => (
+      <li class="on-line">
+        <a href={`#${id}`} data-play style={`--start: ${0.15 + i * 0.5}s`}>
+          <Emblem slug={id} />
+          <b>{data.title}</b><span>{data.home.station}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    --h: clamp(10rem, 100svh - 32rem, 26vw);
+    display: grid; grid-template-columns: repeat(4, 1fr); align-content: end; column-gap: clamp(.75rem, 1.6vw, 2rem);
+    overflow-x: clip; padding: 1.25rem var(--gut) clamp(1.5rem, 4vh, 3rem);
+  }
+  li { --mid: calc(var(--h) / 2); --line: none; }
+  li:first-child { --line: ""; }
+  a { position: relative; display: block; text-decoration: none; height: 100%; }
+  b {
+    display: block; margin: .9rem 0 .5rem; font: 600 clamp(1.375rem, 1.9vw, 2.25rem)/1.1 Headline, sans-serif;
+    letter-spacing: -.03em; text-decoration: underline transparent 2px; text-underline-offset: .2em;
+    transition: text-decoration-color .15s;
+  }
+  /* The arrow says that a stop leads further down this page. */
+  b::after {
+    content: ""; display: inline-block; width: .62em; height: .74em; margin-left: .4em; background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15.5 18.5' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M7.750 0v16.500M1 9.750l6.750 6.750 6.750-6.750'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate .25s var(--ease-out);
+  }
+  a:is(:hover, :focus-visible) b { text-decoration-color: currentColor; }
+  a:is(:hover, :focus-visible) b::after { translate: 0 .22em; }
+  span { display: block; padding-right: .5rem; line-height: 1.4; max-width: 19em; }
+
+  @media (max-width: 900px) {
+    ul { --h: clamp(8.5rem, 34vw, 19rem); grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
+    li:nth-child(3) { --line: ""; }
+  }
+  @media (max-width: 600px) {
+    ul { --h: 44vw; }
+    b { font-size: 1.2rem; }
+    span { font-size: 1rem; line-height: 1.35; }
+  }
+</style>
+
+<script>
+  import { replay } from '../../scripts/play'
+
+  // Pointing at a stop, or tabbing to it, runs it again.
+  for (const stop of document.querySelectorAll<HTMLElement>('a[data-play]')) {
+    stop.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && replay(stop))
+    stop.addEventListener('focus', () => stop.matches(':focus-visible') && replay(stop))
+  }
+</script>

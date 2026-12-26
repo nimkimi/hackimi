@@ -1,0 +1,45 @@
+---
+/** syncward: five files on their way out, one of them holding a key, and the gate that stops them all.
+    Drawn around y = 0, to go inside an svg. The line is cut behind the gate. */
+interface Props {
+  /** One file. */
+  width: number
+  height: number
+  gap: number
+  /** From the line to the end of the gate. */
+  gate: number
+}
+const { width, height, gap, gate } = Astro.props
+const files = [0, 1, 2, 3, 4].map((i) => i * (width + gap))
+const end = files[4] + width
+const stop = end + width * 0.4
+const thick = width * 0.26
+const key = `translate(${end - width / 2} ${-height * 0.11}) scale(${height / 108})`
+---
+
+<path class="cut" d={`M${stop} 0H4000`} />
+<path class="refused" d={`M${stop + thick + 4} 0H4000`} />
+<g class="files">
+  {files.map((x) => <rect x={x} y={-height / 2} width={width} height={height} class:list={{ found: x === files[4] }} />)}
+  <path class="key" transform={key} d="M0-11a10 10 0 0 1 4.500 18.900V35h-9V7.900A10 10 0 0 1 0-11z" />
+</g>
+<rect class="gate top" x={stop} y={-gate} width={thick} height={gate} />
+<rect class="gate" x={stop} y="0" width={thick} height={gate} />
+
+<style>
+  .cut, .refused { fill: none; stroke: var(--paper); stroke-width: 8; }
+  .refused { stroke: #7d8593; stroke-width: 3; stroke-dasharray: 3 7; }
+  .files { fill: var(--ink); }
+  .found { fill: var(--red); }
+  .key { fill: #fff; transform-box: view-box; transform-origin: 0 0; }
+  .gate { fill: var(--ink); transform-origin: top; }
+  .top { transform-origin: bottom; }
+  :global([data-play]) .files { animation: push 1.2s var(--start, 0s) backwards; }
+  :global([data-play]) .gate { animation: shut .3s calc(var(--start, 0s) + .42s) var(--ease-out) backwards; }
+  @keyframes push {
+    0% { transform: translateX(-20px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    38% { transform: translateX(6px); animation-timing-function: var(--ease-out); }
+    60%, to { transform: none; }
+  }
+  @keyframes shut { from { transform: scaleY(.15); } }
+</style>

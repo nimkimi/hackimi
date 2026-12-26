@@ -1,0 +1,41 @@
+---
+/** NAV: papers in five places become one line. Drawn around y = 0, to go inside an svg. */
+interface Props {
+  /** Left edge of the papers. */
+  x: number
+  /** Where the threads meet. */
+  to: number
+  /** From the line to the outermost paper. */
+  spread: number
+  /** Size of a paper. */
+  size?: number
+}
+const { x, to, spread, size = 1 } = Astro.props
+const width = 42 * size
+const from = x + width
+const reach = to - from
+const rows = [-1, -0.5, 0, 0.5, 1].map((row) => row * spread)
+const threads = rows
+  .filter((y) => y !== 0)
+  .map((y) => `M${from} ${y}C${from + reach * 0.6} ${y} ${from + reach * 0.42} 0 ${to} 0`)
+const sheet = 'M0 -16h42v32H0zm0 11h42m-28 -11v32'
+const envelope = 'M0 -15h42v30H0zl21 17 21 -17'
+---
+
+<g class="threads">{threads.map((d) => <path d={d} />)}</g>
+<g class="papers" stroke-width={3 / size}>
+  {rows.map((y, i) => <path d={i % 2 ? envelope : sheet} transform={`translate(${x} ${y}) scale(${size})`} />)}
+</g>
+{threads.map((d) => <path class="post" d="M-14 -10h28v20h-28zl14 11 14 -11" style={`offset-path: path("${d}")`} />)}
+
+<style>
+  .threads { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .papers, .post { fill: var(--paper); stroke: var(--ink); stroke-linejoin: round; }
+  .post { stroke-width: 3; }
+  .papers path { transform-box: view-box; transform-origin: 0 0; }
+  .post { offset-rotate: 0deg; opacity: 0; }
+  :global([data-play]) .threads { animation: draw .8s var(--start, 0s) var(--ease-out) backwards; }
+  :global([data-play]) .post { animation: post .9s calc(var(--start, 0s) + .15s) cubic-bezier(.5, 0, .6, 1); }
+  @keyframes draw { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% 0); } }
+  @keyframes post { from { offset-distance: 0%; opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+</style>

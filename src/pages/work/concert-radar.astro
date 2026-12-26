@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets'
+import landing from '../../assets/concert-radar-landing.jpg'
+import Story from '../../components/case/Story.astro'
+import RadarAxis from '../../components/RadarAxis.astro'
+import Case from '../../layouts/Case.astro'
+import { project } from '../../lib/work'
+
+const { story } = project('concert-radar').data
+const sources = ['Ticketmaster', 'Bandsintown', 'Songkick', 'Billetto']
+---
+
+<Case slug="concert-radar">
+  <div slot="opening" class="radar"><RadarAxis /></div>
+
+  <Story {...story.context} />
+  <Story {...story.role} />
+  <Story {...story.problem}>
+    <figure>
+      <div class="calls" role="img" aria-label="800 dots"></div>
+      <figcaption>Each dot is a call. 200 artists on four services make 800 of them.</figcaption>
+    </figure>
+  </Story>
+  <Story {...story.approach}>
+    <figure class="merge">
+      <ul>{sources.map((source) => <li>{source}</li>)}</ul>
+      <svg class="unroll" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 12.500C55 12.500 45 50 100 50M0 37.500C55 37.500 45 50 100 50M0 62.500C55 62.500 45 50 100 50M0 87.500C55 87.500 45 50 100 50" />
+      </svg>
+      <figcaption>One card,<br />with a badge for each source</figcaption>
+    </figure>
+  </Story>
+  <Story {...story.result}>
+    <Image src={landing} format="avif" widths={[400, 800, 1280]} sizes="92vw" alt="Concert Radar’s landing page: “Never miss a show from an artist you actually listen to.”" />
+  </Story>
+</Case>
+
+<style>
+  .radar { padding: calc(var(--circle-room) + 1.5rem) var(--gut) 0; }
+  img { display: block; width: 100%; height: auto; border-radius: var(--round); }
+
+  .calls {
+    --across: 100; aspect-ratio: var(--across) / 8;
+    background: radial-gradient(circle, var(--ink) 32%, #0000 36%) 0 0 / calc(100% / var(--across)) 12.500%;
+  }
+  .calls + figcaption { margin-top: 1.25rem; font-weight: 500; }
+
+  .merge {
+    display: grid; grid-template-columns: 3fr 4fr 5fr; align-items: center;
+    font-size: clamp(1rem, 2vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.015em;
+  }
+  .merge ul { display: grid; grid-auto-rows: 1fr; }
+  .merge li { margin: .3em 0; padding: .55em .6em; box-shadow: inset 0 0 0 var(--wire) var(--ink); border-radius: var(--round); }
+  /* Exactly as high as the list, so that each line meets its box. */
+  .merge svg { align-self: stretch; width: 100%; height: 0; min-height: 100%; }
+  .merge path { fill: none; stroke: var(--ink); stroke-width: var(--wire); vector-effect: non-scaling-stroke; }
+  .merge figcaption { padding: 1.6em 1em; border-radius: var(--round); background: var(--pink); color: #fff; }
+
+  @media (max-width: 600px) {
+    .calls { --across: 50; aspect-ratio: 50 / 16; background-size: 2% 6.250%; }
+    .merge { grid-template-columns: 7.5rem 1fr 9.5rem; }
+  }
+</style>

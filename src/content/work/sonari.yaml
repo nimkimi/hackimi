@@ -1,0 +1,62 @@
+order: 1
+title: Sonari
+year: 2026
+role: "Solo: design and engineering"
+github: https://github.com/nimkimi/sonari
+stack: ["Swift", "macOS", "Claude Code hooks", "AVSpeech", "launchd"]
+summary: >-
+  A text-to-speech layer that makes Claude Code usable with the screen off. Built for blind and
+  low-vision developers: every session is read aloud in order, and a distinct sound tells you the
+  moment a decision needs you.
+
+# The home page tells it shorter.
+home:
+  station: >-
+    Reads an AI coding tool aloud, so blind developers can work with the screen off.
+  lead: >-
+    Reads Claude Code, an AI coding tool, aloud, so you can work with the screen off.
+  text: >-
+    Built for blind and low-vision developers. Every session is read in order by one voice, and a
+    distinct sound tells you when a decision is yours. It never answers for you.
+  meta: >-
+    Solo: design and engineering. Swift for macOS, 2026.
+
+story:
+  context:
+    heading: A terminal that redraws is hard to hear
+    text: >-
+      Coding agents run in terminals that redraw constantly, and screen readers handle that badly. A
+      blind developer can use the model but not the tool around it. Sonari is a macOS speech layer
+      for Claude Code that reads each session aloud, in order. The goal is a full working session
+      with the screen off.
+  role:
+    heading: Sound is the whole interface
+    text: >-
+      I built it end to end: the app architecture, the sound vocabulary, the hotkey system, and the
+      product decisions about what is worth saying out loud. The design work here was picking earcons, verbosity levels, and wording that stays truthful about
+      what the agent is doing.
+  problem:
+    heading: A silent failure sounds like success
+    text: >-
+      The hard part is trust in what you hear. Speech has to arrive in the order things happened,
+      across several concurrent sessions, and it can never stall: a silent failure and a finished
+      task sound identical. That makes liveness the core engineering problem. The interface also has
+      to stay controllable mid-speech, because listening is slow and you constantly want to skip,
+      repeat, or jump.
+  approach:
+    heading: One queue, one voice
+    text: >-
+      Sonari is one Swift binary with no third-party packages. Claude Code sends its events to a
+      small resident app, which turns them into one queue and one voice, so speech never overlaps. A
+      question, a plan or a permission prompt plays a distinct sound the moment it needs you, and
+      Sonari never answers for you.
+
+      Global keys skip, repeat, jump between sessions and read the waiting question, and they work
+      while speech is playing. If the first speech engine fails, Sonari steps down to the next.
+  result:
+    heading: Most of the work is in what you never hear
+    text: >-
+      Sonari is public, and I run my own sessions through it. Most of the engineering went into the
+      failures you would never see: every session checks that the app is alive and sounds an alarm
+      if it is not, a stuck app is restarted, and text that arrives while Sonari is muted waits in
+      order instead of being lost.

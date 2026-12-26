@@ -1,0 +1,21 @@
+---
+/** dovetail: a new piece of code slides in and locks onto what is already there.
+    Drawn around y = 0 and 620 wide, to go inside an svg. */
+---
+
+<path class="cut" d="M290 0H345" />
+<path class="there" d="M0-70H330V-46L296-58V-2L330-14V14L296 2V58L330 46V70H0z" />
+<path class="new" d="M620-70H335V-39L301-51V-9L335-21V21L301 9V51L335 39V70H620z" />
+
+<style>
+  .cut { fill: none; stroke: var(--paper); stroke-width: 8; }
+  .there { fill: var(--ink); }
+  .new { fill: var(--green); }
+  :global([data-play]) .new { animation: join 2.2s var(--start, 0s) backwards; }
+  @keyframes join {
+    0% { transform: translateX(120px); animation-timing-function: var(--ease-out); }
+    28%, 70% { transform: translateX(46px); animation-timing-function: cubic-bezier(.7, 0, .9, .5); }
+    84% { transform: translateX(-4px); }
+    to { transform: none; }
+  }
+</style>

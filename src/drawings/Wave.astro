@@ -1,0 +1,24 @@
+---
+/** A sentence drawn as sound inside an svg, centred on the line at y. */
+import { waveform } from '../lib/waveform'
+
+interface Props {
+  says: string
+  x: number
+  y?: number
+  width: number
+  /** From the line to the loudest point. */
+  reach: number
+}
+const { says, x, y = 0, width, reach } = Astro.props
+const wave = waveform(says)
+---
+
+<path transform={`translate(${x} ${y - reach}) scale(${width / wave.width} ${reach / 100})`} d={wave.path} />
+
+<style>
+  path {
+    transform-box: view-box; transform-origin: 0 0; vector-effect: non-scaling-stroke;
+    stroke: var(--red); stroke-width: clamp(2px, .32vw, 6px); stroke-linecap: round;
+  }
+</style>

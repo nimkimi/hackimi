@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets'
+import landing from '../assets/concert-radar-landing.jpg'
+import Ending from '../components/home/Ending.astro'
+import Experience from '../components/home/Experience.astro'
+import Hero from '../components/home/Hero.astro'
+import Project from '../components/home/Project.astro'
+import Tools from '../components/home/Tools.astro'
+import NavTimeline from '../components/NavTimeline.astro'
+import RadarAxis from '../components/RadarAxis.astro'
+import SonariQueue from '../components/SonariQueue.astro'
+import { site } from '../content/site'
+import Page from '../layouts/Page.astro'
+import { project } from '../lib/work'
+---
+
+<Page description={site.description}>
+  <Hero />
+  <div class="night"><Project project={project('sonari')}><SonariQueue /></Project></div>
+  <Project project={project('nav-event-registration')}><NavTimeline /></Project>
+  <Project project={project('concert-radar')}>
+    <Image
+      slot="picture"
+      src={landing}
+      format="avif"
+      widths={[400, 800, 1280]}
+      sizes="(max-width: 900px) 92vw, 44vw"
+      alt="Concert Radar’s landing page: “Never miss a show from an artist you actually listen to.”"
+    />
+    <RadarAxis />
+  </Project>
+  <Tools />
+  <Experience />
+  <Ending />
+</Page>
+
+<style>
+  .night { padding-bottom: clamp(2.5rem, 4.5vw, 5rem); }
+</style>
+
+<script>
+  import { onArrival, replay } from '../scripts/play'
+
+  for (const part of document.querySelectorAll<HTMLElement>('[data-play-on-arrival]')) {
+    onArrival(part, part.querySelector('svg')!, () => replay(part))
+  }
+</script>

@@ -1,0 +1,57 @@
+---
+import Figure from '../../components/case/Figure.astro'
+import Opening from '../../components/case/Opening.astro'
+import Steps from '../../components/case/Steps.astro'
+import Story from '../../components/case/Story.astro'
+import Gate from '../../drawings/Gate.astro'
+import Case from '../../layouts/Case.astro'
+import { project } from '../../lib/work'
+
+const { story } = project('syncward').data
+const commits = [40, 168, 296, 424, 552, 680]
+---
+
+<Case slug="syncward">
+  <Opening slot="opening"><Gate width={84} height={250} gap={13} gate={200} /></Opening>
+
+  <Story {...story.context} />
+  <Story {...story.role} />
+  <Story {...story.problem}>
+    <Figure height={90} caption="A git history with a token in the third commit. Whatever you commit after it, it is still there.">
+      {commits.map((x, i) => <circle class:list={['commit', { token: i === 2 }]} cx={x} r={i === 2 ? 42 : 26} />)}
+      <path class="key" d="M296-24a12 12 0 0 1 5.500 22.700V24h-11V-1.300A12 12 0 0 1 296-24z" />
+    </Figure>
+  </Story>
+  <Story {...story.approach}>
+    <Steps>
+      <li>
+        <svg viewBox="0 -60 200 120" aria-hidden="true"><path class="copy" d="M34-52h70v84H34z" /><path class="file" d="M12-34h70v84H12z" /></svg>
+        Backs up first
+      </li>
+      <li>
+        <svg viewBox="0 -60 200 120" aria-hidden="true"><path class="bow" d="M32-8V-26a24 24 0 0 1 48 0v18" /><path class="file" d="M12-10h88v60H12z" /></svg>
+        Takes a lock
+      </li>
+      <li>
+        <svg viewBox="0 -60 200 120" aria-hidden="true"><path class="cut" d="M4 0H166" /><path class="away" d="M0 0C50 0 50-40 110-40M0 0C50 0 50 40 110 40" /><path class="file" d="M110-56h32v32h-32zM110 24h32v32h-32zM168-58h13V58h-13z" /></svg>
+        Refuses to overwrite in silence
+      </li>
+      <li>
+        <svg viewBox="0 -60 200 120" aria-hidden="true"><path class="file" d="M12-20h40v40H12zM128-20h40v40h-40z" /><path class="away" d="M148-28C136-62 48-62 33-34M31-54v20h20" /></svg>
+        Can be rolled back
+      </li>
+    </Steps>
+  </Story>
+  <Story {...story.result} />
+</Case>
+
+<style>
+  .commit { fill: var(--ink); }
+  .token { fill: var(--red); }
+  .key { fill: #fff; }
+  .file { fill: var(--ink); }
+  .copy { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+  .cut { stroke: var(--paper); stroke-width: 8; }
+  .bow, .away { fill: none; stroke: var(--ink); stroke-width: 8; }
+  .away { stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+</style>

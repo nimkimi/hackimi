@@ -1,0 +1,72 @@
+---
+/** The NAV app's story: scattered papers become one line, and the line leads to a job. */
+import Threads from '../drawings/Threads.astro'
+
+const steps = [
+  ['Summer 2023', 'I lead the planning, design and development.'],
+  ['2024', 'The internship becomes my full-time job.'],
+  ['Now', 'It is NAV’s primary platform for internal events.'],
+]
+---
+
+<div class="timeline" data-play-on-arrival>
+  <p class="before">Before: spreadsheets and email</p>
+  <svg class="wide" viewBox="0 -120 480 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path class="wire" d="M-200 0H480" />
+    <Threads x={56} to={480} spread={100} />
+  </svg>
+  <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0V100M12 0C12 49 0 60 0 100M25 0C25 58 0 48 0 100M38 0C38 40 0 60 0 100M50 0C50 49 0 48 0 100M63 0C63 58 0 60 0 100M75 0C75 40 0 48 0 100M88 0C88 49 0 60 0 100M100 0C100 58 0 48 0 100" />
+  </svg>
+  <ol>
+    {steps.map(([when, what]) => <li><b>{when}</b><span>{what}</span></li>)}
+  </ol>
+</div>
+
+<style>
+  /* --x is where the threads have become one, --mid how far down the line runs. */
+  .timeline { --x: calc(34vw - var(--gut)); --mid: 8.5vw; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: var(--x); right: calc(var(--gut) * -1); top: calc(var(--mid) - 4px);
+    height: 8px; background: var(--green); transform-origin: left;
+  }
+  .wide { position: absolute; left: calc(var(--gut) * -1); top: 0; width: 34vw; height: calc(var(--mid) * 2); }
+  .tall { display: none; }
+  .wire, .tall { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .tall path { vector-effect: non-scaling-stroke; }
+  .before { position: absolute; left: 0; top: calc(var(--mid) * 2 + 1rem); max-width: calc(var(--x) - 1rem); }
+  ol {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-left: var(--x);
+    padding-top: calc(var(--mid) + 2.25rem); min-height: calc(var(--mid) * 2 + 2.75rem);
+  }
+  li { position: relative; }
+  li::before {
+    content: ""; position: absolute; left: 0; top: calc(-2.25rem - 14px); width: 28px; height: 28px;
+    border: 8px solid var(--green); border-radius: 50%; background: var(--paper);
+  }
+  /* It ends in the same tick as in the first view. */
+  li:last-child::before {
+    left: -14px; top: calc(-2.25rem - 28px); width: 56px; height: 56px; border: 0;
+    background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-52 -52 104 104' fill='none' stroke='%23fff' stroke-width='9'%3E%3Cpath d='M-23 1l16 17 31-34'/%3E%3C/svg%3E");
+  }
+  b { display: block; font-weight: 400; color: var(--soft); }
+  span { display: block; max-width: 15em; font-size: clamp(1.2rem, 1.6vw, 1.75rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
+
+  [data-play]::before { animation: grow 1.3s .55s var(--ease-out) backwards; }
+  [data-play] .tall { animation: draw .9s var(--ease-out) backwards; }
+  [data-play] li::before { animation: found .5s calc(.5s + sibling-index() * .2s) var(--settle) backwards; }
+  @keyframes grow { from { scale: var(--from, 0 1); } }
+  @keyframes draw { from { clip-path: inset(0 -5% 100%); } to { clip-path: inset(0 -5%); } }
+  @keyframes found { from { transform: scale(.4); } }
+
+  @media (max-width: 600px) {
+    .timeline { --y: 9rem; --from: 1 0; }
+    .timeline::before { left: 0; right: auto; top: var(--y); bottom: 0; width: 6px; height: auto; transform-origin: top; }
+    .wide { display: none; }
+    .tall { display: block; position: absolute; left: 3px; top: 2.25rem; width: calc(100% - 3px); height: calc(var(--y) - 2.25rem); }
+    .before { top: 0; max-width: none; }
+    ol { grid-template-columns: 1fr; gap: 1.5rem; margin: 0; padding: calc(var(--y) + 1rem) 0 .25rem 2.25rem; }
+    li::before { left: calc(-2.25rem - 8px); top: .1rem; width: 22px; height: 22px; border-width: 6px; }
+    li:last-child::before { left: calc(-2.25rem - 15px); top: -.2rem; width: 36px; height: 36px; }
+  }
+</style>

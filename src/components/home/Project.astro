@@ -1,0 +1,58 @@
+---
+/** One project on the front page: what it is, in words, above its working part (the default slot). */
+import type { Project } from '../../lib/work'
+
+interface Props {
+  project: Project
+}
+const { id, data } = Astro.props.project
+---
+
+<section id={id} class:list={{ pictured: Astro.slots.has('picture') }} aria-labelledby={`${id}-title`}>
+  <div class="intro">
+    <div>
+      <h2 id={`${id}-title`} style={`view-transition-name: ${id}`}>{data.title}</h2>
+      <p class="lead">{data.home.lead}</p>
+    </div>
+    <div class="text">
+      <slot name="picture" />
+      <p>{data.home.text}</p>
+      <p class="soft">{data.home.meta}</p>
+      <p class="links">
+        <a href={`/work/${id}`}>{data.title} case study</a>
+        {data.github && <a href={data.github}>{data.title} on GitHub</a>}
+      </p>
+    </div>
+  </div>
+  <div class="part"><slot /></div>
+</section>
+
+<style>
+  section { scroll-margin-top: -1.5rem; padding-top: clamp(4rem, 7.5vw, 8rem); }
+  .intro {
+    display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem clamp(2rem, 6vw, 7rem); align-items: start;
+    padding: 0 var(--gut);
+  }
+  .lead { margin-top: 1rem; }
+  .text { max-width: 38rem; }
+  .text > * + * { margin-top: .75rem; }
+  .part { padding: clamp(1.75rem, 3.5vw, 3.5rem) var(--gut) 0; }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } }
+
+  /* With a picture beside the words, the drawing's circle (RadarAxis) rises into the space to the left of it. */
+  .pictured { isolation: isolate; overflow: clip; padding-bottom: 1px; }
+  .pictured .intro { grid-template-columns: 1fr 1fr; min-height: calc(var(--circle-room) + clamp(10rem, 13vw, 16rem)); }
+  .pictured .text { max-width: none; }
+  .pictured p { max-width: 38rem; }
+  .pictured .part { padding-top: 1.5rem; }
+  .pictured :global(img) { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; border-radius: var(--round); }
+  @media (max-width: 900px) {
+    /* The drawing comes before the picture, so that a jump lands on it. */
+    .pictured { display: grid; grid-template-columns: 100%; }
+    .pictured :is(.intro, .text) { display: contents; }
+    .pictured .intro > div:first-child, .pictured .text > p { margin: 0 var(--gut); }
+    .pictured .text > p { margin-top: .75rem; }
+    .pictured .part { padding-top: calc(var(--circle-room) + 2rem); }
+    .pictured :global(img) { order: 1; width: calc(100% - 2 * var(--gut)); margin: 1.5rem var(--gut) 0; }
+  }
+</style>
