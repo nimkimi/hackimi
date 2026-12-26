@@ -62,7 +62,7 @@ export const experience: Job[] = [
     title: 'Leader, Musikkom',
     company: 'NTNU, EMIL student association',
     place: 'Trondheim',
-    from: '2018-01',
+    from: '2019-01',
     to: '2021-08',
     points: [
       'Musikkom is the music committee in EMIL, NTNU’s student association for Energy and Environment, for students who want to keep playing alongside their studies.',
